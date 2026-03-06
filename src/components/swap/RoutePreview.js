@@ -1,7 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import useSwapStore from '@/stores/useSwapStore';
+import { getTokenBySymbol } from '@/config/tokens';
 
 export default function RoutePreview() {
     const { route, tokenIn, tokenOut, loading } = useSwapStore();
@@ -62,7 +64,7 @@ export default function RoutePreview() {
                             className="flex flex-col items-center gap-1"
                         >
                             <div
-                                className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border"
+                                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-sm font-bold border overflow-hidden shrink-0"
                                 style={{
                                     background: 'linear-gradient(145deg, #1C1C21, #111114)',
                                     borderColor: i === 0 || i === pathSymbols.length - 1
@@ -73,9 +75,16 @@ export default function RoutePreview() {
                                         : '0 0 12px rgba(0,224,255,0.15)',
                                 }}
                             >
-                                {symbol.charAt(0)}
+                                {(() => {
+                                    const tokenMatch = getTokenBySymbol(symbol);
+                                    return tokenMatch?.logo ? (
+                                        <Image src={tokenMatch.logo} alt={symbol} width={40} height={40} unoptimized />
+                                    ) : (
+                                        symbol.charAt(0)
+                                    );
+                                })()}
                             </div>
-                            <span className="text-[10px] font-mono text-text-muted">{symbol}</span>
+                            <span className="text-[10px] sm:text-xs font-mono text-text-muted">{symbol}</span>
                         </motion.div>
 
                         {/* Connector line */}

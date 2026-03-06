@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowDownUp, ChevronDown } from 'lucide-react';
+import Image from 'next/image';
 import useSwapStore from '@/stores/useSwapStore';
 import SwapSettings from './SwapSettings';
 import SwapButton from './SwapButton';
@@ -45,7 +46,7 @@ export default function SwapCard() {
                         <div className="flex items-center justify-between mb-2">
                             <span className="text-xs text-text-muted">You Pay</span>
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2">
                             <input
                                 type="text"
                                 inputMode="decimal"
@@ -57,22 +58,26 @@ export default function SwapCard() {
                                         setAmountIn(val);
                                     }
                                 }}
-                                className="flex-1 bg-transparent text-2xl sm:text-3xl font-semibold text-text-primary outline-none placeholder:text-text-disabled font-mono"
+                                className="flex-1 min-w-0 bg-transparent text-2xl sm:text-3xl font-semibold text-text-primary outline-none placeholder:text-text-disabled font-mono"
                             />
                             <button
                                 onClick={() => openSelector('in')}
-                                className="flex items-center gap-2 px-3 py-2 rounded-xl transition-all hover:bg-white/[0.05]"
+                                className="shrink-0 flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl transition-all hover:bg-white/5"
                                 style={{
                                     background: 'rgba(92,124,255,0.08)',
                                     border: '1px solid rgba(92,124,255,0.15)',
                                 }}
                             >
-                                <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs font-bold overflow-hidden"
                                     style={{ background: 'linear-gradient(135deg, #5C7CFF, #00E0FF)' }}
                                 >
-                                    {tokenIn?.symbol?.charAt(0)}
+                                    {tokenIn?.logo ? (
+                                        <Image src={tokenIn.logo} alt={tokenIn.symbol} width={24} height={24} unoptimized />
+                                    ) : (
+                                        tokenIn?.symbol?.charAt(0)
+                                    )}
                                 </div>
-                                <span className="text-sm font-semibold text-text-primary">{tokenIn?.symbol}</span>
+                                <span className="text-sm font-semibold text-text-primary truncate max-w-[60px] sm:max-w-[100px]">{tokenIn?.symbol}</span>
                                 <ChevronDown size={14} className="text-text-muted" />
                             </button>
                         </div>
@@ -101,32 +106,37 @@ export default function SwapCard() {
                         <div className="flex items-center justify-between mb-2">
                             <span className="text-xs text-text-muted">You Receive</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                            <div className="flex-1 min-w-0 overflow-hidden">
                                 {loading ? (
-                                    <div className="h-8 w-40 rounded-lg shimmer" />
+                                    <div className="h-8 w-24 sm:w-40 rounded-lg shimmer" />
                                 ) : (
-                                    <span className="text-2xl sm:text-3xl font-semibold font-mono"
+                                    <div className="text-2xl sm:text-3xl font-semibold font-mono truncate"
                                         style={{ color: amountOut ? '#F1F3F7' : '#4A4D55' }}
+                                        title={amountOut || '0.0'}
                                     >
                                         {amountOut || '0.0'}
-                                    </span>
+                                    </div>
                                 )}
                             </div>
                             <button
                                 onClick={() => openSelector('out')}
-                                className="flex items-center gap-2 px-3 py-2 rounded-xl transition-all hover:bg-white/[0.05]"
+                                className="shrink-0 flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl transition-all hover:bg-white/5"
                                 style={{
                                     background: 'rgba(0,224,255,0.06)',
                                     border: '1px solid rgba(0,224,255,0.12)',
                                 }}
                             >
-                                <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs font-bold overflow-hidden"
                                     style={{ background: 'linear-gradient(135deg, #00E0FF, #00B8D4)' }}
                                 >
-                                    {tokenOut?.symbol?.charAt(0)}
+                                    {tokenOut?.logo ? (
+                                        <Image src={tokenOut.logo} alt={tokenOut.symbol} width={24} height={24} unoptimized />
+                                    ) : (
+                                        tokenOut?.symbol?.charAt(0)
+                                    )}
                                 </div>
-                                <span className="text-sm font-semibold text-text-primary">{tokenOut?.symbol}</span>
+                                <span className="text-sm font-semibold text-text-primary truncate max-w-[60px] sm:max-w-[100px]">{tokenOut?.symbol}</span>
                                 <ChevronDown size={14} className="text-text-muted" />
                             </button>
                         </div>

@@ -4,8 +4,7 @@ import { motion } from 'framer-motion';
 import { Zap, Shield, BarChart3, ArrowRight, Layers, Globe, TrendingUp } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import SwapCard from '@/components/swap/SwapCard';
-import TokenSelector from '@/components/swap/TokenSelector';
+import Link from 'next/link';
 
 function HeroBackground() {
   return (
@@ -104,9 +103,8 @@ export default function Home() {
     <div className="min-h-screen flex flex-col relative">
       <HeroBackground />
       <Navbar />
-      <TokenSelector />
 
-      {/* Hero + Swap Section */}
+      {/* Hero Section */}
       <main className="flex-1 relative z-10">
         <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4">
           <div className="max-w-7xl mx-auto">
@@ -156,9 +154,22 @@ export default function Home() {
                 </motion.div>
               </div>
 
-              {/* Right — Swap Card */}
+              {/* Right — Hero Graphic / Placeholder */}
               <div className="w-full lg:w-auto flex justify-center">
-                <SwapCard />
+                <div className="relative w-full max-w-[480px] aspect-[4/5] rounded-3xl skeu-panel overflow-hidden flex flex-col items-center justify-center border border-accent-primary/20">
+                  <div className="absolute inset-0 grid-bg opacity-30" />
+                  <div className="w-24 h-24 mb-6 rounded-2xl flex items-center justify-center animate-float relative z-10"
+                    style={{ background: 'linear-gradient(135deg, #5C7CFF, #00E0FF)', boxShadow: '0 10px 30px rgba(92,124,255,0.4)' }}
+                  >
+                    <Zap size={48} className="text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-text-primary z-10">Smart Routing Engine</h3>
+                  <p className="text-sm text-text-muted mt-2 px-8 text-center z-10">Finding the best liquidity paths across all BNB Chain DEXs automatically.</p>
+
+                  {/* Decorative lines */}
+                  <div className="absolute top-1/2 left-0 w-1/3 h-[1px] bg-gradient-to-r from-transparent to-accent-primary/40 -translate-y-[60px]" />
+                  <div className="absolute top-1/2 right-0 w-1/3 h-[1px] bg-gradient-to-l from-transparent to-accent-primary/40 -translate-y-[60px]" />
+                </div>
               </div>
             </div>
           </div>
@@ -247,10 +258,10 @@ export default function Home() {
                     Connect your wallet and let Athena find the best route for your swaps on BNB Chain.
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#" className="glow-btn px-8 py-3 text-sm inline-flex items-center gap-2">
+                    <Link href="/swap" className="glow-btn px-8 py-3 text-sm inline-flex items-center gap-2">
                       Launch App
                       <ArrowRight size={16} />
-                    </a>
+                    </Link>
                     <a
                       href="https://bscscan.com"
                       target="_blank"

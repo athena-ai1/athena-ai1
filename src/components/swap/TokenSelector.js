@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X } from 'lucide-react';
+import Image from 'next/image';
 import { TOKENS } from '@/config/tokens';
 import useSwapStore from '@/stores/useSwapStore';
 
@@ -92,13 +93,17 @@ export default function TokenSelector() {
                                             key={token.address}
                                             onClick={() => handleSelect(token)}
                                             disabled={isSelected}
-                                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all
+                                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0
                         ${isSelected
                                                     ? 'opacity-40 cursor-not-allowed border border-border bg-bg-secondary'
-                                                    : 'border border-border hover:border-accent-primary/30 hover:bg-white/[0.03] cursor-pointer'
+                                                    : 'border border-border hover:border-accent-primary/30 hover:bg-white/5 cursor-pointer'
                                                 }`}
                                         >
-                                            <span className="text-base">{token.symbol === 'BNB' ? '🔶' : token.symbol === 'USDT' ? '💵' : token.symbol === 'CAKE' ? '🥞' : '🪙'}</span>
+                                            {token.logo ? (
+                                                <Image src={token.logo} alt={token.symbol} width={16} height={16} className="rounded-full" unoptimized />
+                                            ) : (
+                                                <span className="text-base">{token.symbol === 'BNB' ? '🔶' : token.symbol === 'USDT' ? '💵' : token.symbol === 'CAKE' ? '🥞' : '🪙'}</span>
+                                            )}
                                             <span className="text-text-secondary">{token.symbol}</span>
                                         </button>
                                     );
@@ -118,16 +123,20 @@ export default function TokenSelector() {
                                             className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left transition-all
                         ${isSelected
                                                     ? 'opacity-40 cursor-not-allowed'
-                                                    : 'hover:bg-white/[0.03] cursor-pointer'
+                                                    : 'hover:bg-white/5 cursor-pointer'
                                                 }`}
                                         >
-                                            <div className="w-8 h-8 rounded-full flex items-center justify-center text-lg"
+                                            <div className="w-8 h-8 rounded-full flex items-center justify-center text-lg overflow-hidden shrink-0"
                                                 style={{ background: 'rgba(92,124,255,0.1)' }}
                                             >
-                                                {token.symbol.charAt(0)}
+                                                {token.logo ? (
+                                                    <Image src={token.logo} alt={token.symbol} width={32} height={32} unoptimized />
+                                                ) : (
+                                                    token.symbol.charAt(0)
+                                                )}
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-sm font-semibold text-text-primary">{token.symbol}</p>
+                                                <p className="text-sm font-semibold text-text-primary truncate">{token.symbol}</p>
                                                 <p className="text-xs text-text-muted truncate">{token.name}</p>
                                             </div>
                                             {isSelected && (

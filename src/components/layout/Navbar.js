@@ -5,6 +5,7 @@ import { useAccount, useConnect, useDisconnect } from 'wagmi';
 import { injected } from 'wagmi/connectors';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Wallet, ChevronDown, LogOut, Zap, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Navbar() {
     const { address, isConnected } = useAccount();
@@ -55,7 +56,13 @@ export default function Navbar() {
 
                     {/* Nav Links */}
                     <div className="hidden md:flex items-center gap-1">
-                        {['Swap', 'Routes', 'Analytics'].map((item) => (
+                        <Link
+                            href="/swap"
+                            className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary transition-colors hover:bg-white/[0.03]"
+                        >
+                            Swap
+                        </Link>
+                        {['Routes', 'Analytics'].map((item) => (
                             <button
                                 key={item}
                                 className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary transition-colors hover:bg-white/[0.03]"
