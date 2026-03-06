@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
 import { parseUnits, maxUint256 } from 'viem';
 import useSwapStore from '@/stores/useSwapStore';
@@ -8,9 +9,25 @@ import { WBNB_ADDRESS } from '@/config/tokens';
 
 export default function useSwap() {
     const { address } = useAccount();
-    const { writeContract, data: txHash } = useWriteContract();
-    const { isLoading: txLoading, isSuccess: txSuccess } = useWaitForTransactionReceipt({ hash: txHash });
-    const { tokenIn, tokenOut, amountIn, route, slippage, deadline, setTxStatus, setTxHash } = useSwapStore();
+    const { writeContract, data: txHash, error: writeError, isPending: writePending } = useWriteContract();
+    const { isLoading: txLoading, isSuccess: txSuccess, isError: txError } = useWaitForTransactionReceipt({ hash: txHash });
+    const { tokenIn, tokenOut, amountIn, route, slippage, deadline, txStatus, setTxStatus, setTxHash } = useSwapStore();
+
+    useEffect(() => {
+        if (txHash) setTxHash(txHash);
+    }, [txHash, setTxHash]);
+
+    useEffect(() => {
+        if (writeError || txError) {
+            setTxStatus('error');
+        } else if (txSuccess && txStatus === 'swapping') {
+            setTxStatus('success');
+        } else if (txSuccess && txStatus === 'approving') {
+            setTxStatus('idle'); // Need to set idle to show the swap button again
+        } else if (writePending || txLoading) {
+            // Keep it as approving/swapping
+        }
+    }, [txSuccess, txError, writeError, txLoading, writePending, txStatus, setTxStatus]);
 
     const approve = async () => {
         if (!route || !tokenIn || tokenIn.isNative) return;

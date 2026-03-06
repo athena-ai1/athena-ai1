@@ -1,17 +1,44 @@
 'use client';
 
-import { useAccount, useConnect } from 'wagmi';
+import { useAccount, useConnect, useReadContract, useWaitForTransactionReceipt } from 'wagmi';
 import { injected } from 'wagmi/connectors';
 import { motion } from 'framer-motion';
-import { Wallet, ArrowRight, Loader2, Check, AlertCircle } from 'lucide-react';
+import { Wallet, ArrowRight, Loader2, Check, AlertCircle, Unlock } from 'lucide-react';
+import { parseUnits } from 'viem';
+import { useEffect } from 'react';
 import useSwapStore from '@/stores/useSwapStore';
+import useSwap from '@/hooks/useSwap';
+import { ERC20_ABI } from '@/config/abis';
 
 export default function SwapButton() {
-    const { isConnected } = useAccount();
+    const { isConnected, address } = useAccount();
     const { connect } = useConnect();
     const {
-        tokenIn, tokenOut, amountIn, route, loading, txStatus
+        tokenIn, tokenOut, amountIn, route, loading, txStatus, setTxStatus
     } = useSwapStore();
+
+    const { approve, swap, txSuccess, txHash } = useSwap();
+
+    const amountInWei = amountIn && tokenIn ? parseUnits(amountIn, tokenIn.decimals) : 0n;
+
+    const { data: allowance, refetch: refetchAllowance } = useReadContract({
+        address: tokenIn?.isNative ? undefined : tokenIn?.address,
+        abi: ERC20_ABI,
+        functionName: 'allowance',
+        args: [address, route?.dex?.router],
+        query: {
+            enabled: !!address && !!route && !!tokenIn && !tokenIn.isNative,
+        }
+    });
+
+    useEffect(() => {
+        if (txSuccess && txStatus === 'approving') {
+            refetchAllowance();
+            setTxStatus('idle');
+        }
+    }, [txSuccess, txStatus, refetchAllowance, setTxStatus]);
+
+    const isApproveRequired = !tokenIn?.isNative && allowance !== undefined && allowance < amountInWei;
 
     // Determine button state
     const getButtonConfig = () => {
@@ -88,11 +115,21 @@ export default function SwapButton() {
             };
         }
         if (route) {
+            if (isApproveRequired) {
+                return {
+                    text: `Approve ${tokenIn.symbol}`,
+                    icon: <Unlock size={18} />,
+                    disabled: false,
+                    onClick: approve,
+                    style: 'primary',
+                };
+            }
+
             return {
                 text: `Swap ${tokenIn.symbol} for ${tokenOut.symbol}`,
                 icon: <ArrowRight size={18} />,
                 disabled: false,
-                onClick: null, // Will be wired to useSwap hook
+                onClick: swap,
                 style: 'primary',
             };
         }
