@@ -1,11 +1,11 @@
 'use client';
 
-import { useAccount, useConnect, useReadContract, useWaitForTransactionReceipt } from 'wagmi';
+import { useAccount, useConnect, useReadContract } from 'wagmi';
 import { injected } from 'wagmi/connectors';
 import { motion } from 'framer-motion';
-import { Wallet, ArrowRight, Loader2, Check, AlertCircle, Unlock } from 'lucide-react';
-import { parseUnits } from 'viem';
-import { useEffect } from 'react';
+import { Wallet, ArrowRight, Loader2, Check, AlertCircle, Unlock, RefreshCw } from 'lucide-react';
+import { parseUnits, maxUint256 } from 'viem';
+import { useEffect, useState } from 'react';
 import useSwapStore from '@/stores/useSwapStore';
 import useSwap from '@/hooks/useSwap';
 import useTokenBalances from '@/hooks/useTokenBalances';
@@ -15,14 +15,18 @@ export default function SwapButton() {
     const { isConnected, address } = useAccount();
     const { connect } = useConnect();
     const {
-        tokenIn, tokenOut, amountIn, route, loading, txStatus, setTxStatus
+        tokenIn, tokenOut, amountIn, route, loading, txStatus, setTxStatus, quoteTimestamp
     } = useSwapStore();
 
-    const { approve, swap, txSuccess, txHash } = useSwap();
+    const { approve, swap, resetTx, txSuccess } = useSwap();
     const { balances } = useTokenBalances();
 
-    const amountInWei = amountIn && tokenIn ? parseUnits(amountIn, tokenIn.decimals) : 0n;
+    const amountInWei = amountIn && tokenIn ? (() => {
+        try { return parseUnits(amountIn, tokenIn.decimals); }
+        catch { return 0n; }
+    })() : 0n;
 
+    // Allowance check for ERC20 tokens
     const { data: allowance, refetch: refetchAllowance } = useReadContract({
         address: tokenIn?.isNative ? undefined : tokenIn?.address,
         abi: ERC20_ABI,
@@ -42,7 +46,17 @@ export default function SwapButton() {
 
     const isApproveRequired = !tokenIn?.isNative && allowance !== undefined && allowance < amountInWei;
 
-    // Determine button state
+    // Quote freshness — stale if > 30s old
+    const [isQuoteStale, setIsQuoteStale] = useState(false);
+    useEffect(() => {
+        if (!quoteTimestamp) { setIsQuoteStale(false); return; }
+        const check = () => setIsQuoteStale(Date.now() - quoteTimestamp > 30_000);
+        check();
+        const interval = setInterval(check, 5_000);
+        return () => clearInterval(interval);
+    }, [quoteTimestamp]);
+
+    // State machine for button config
     const getButtonConfig = () => {
         if (!isConnected) {
             return {
@@ -103,21 +117,22 @@ export default function SwapButton() {
                 text: 'Swap Successful!',
                 icon: <Check size={18} />,
                 disabled: false,
-                onClick: null,
+                onClick: resetTx,
                 style: 'success',
             };
         }
         if (txStatus === 'error') {
             return {
                 text: 'Swap Failed — Try Again',
-                icon: <AlertCircle size={18} />,
+                icon: <RefreshCw size={18} />,
                 disabled: false,
-                onClick: null,
+                onClick: resetTx,
                 style: 'error',
             };
         }
 
-        const userBalance = balances[tokenIn.address]?.raw || balances[tokenIn.address.toLowerCase()]?.raw || 0n;
+        // Balance check
+        const userBalance = balances[tokenIn.address]?.raw || 0n;
         const hasInsufficientBalance = amountInWei > BigInt(userBalance);
 
         if (hasInsufficientBalance && route) {
@@ -127,6 +142,17 @@ export default function SwapButton() {
                 disabled: true,
                 onClick: null,
                 style: 'error',
+            };
+        }
+
+        // Stale quote warning
+        if (isQuoteStale && route) {
+            return {
+                text: 'Quote expired — refreshing...',
+                icon: <Loader2 size={18} className="animate-spin" />,
+                disabled: true,
+                onClick: null,
+                style: 'loading',
             };
         }
 

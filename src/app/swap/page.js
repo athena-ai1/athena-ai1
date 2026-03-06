@@ -1,22 +1,25 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SwapCard from '@/components/swap/SwapCard';
 import TokenSelector from '@/components/swap/TokenSelector';
+import DexComparison from '@/components/swap/DexComparison';
+import AthenaSavings from '@/components/swap/AthenaSavings';
+import SwapHistory from '@/components/swap/SwapHistory';
+import SwapReceipt from '@/components/swap/SwapReceipt';
+import useSwapStore from '@/stores/useSwapStore';
 
 function SwapBackground() {
     return (
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {/* Grid */}
             <div className="absolute inset-0 grid-bg opacity-40" />
-
-            {/* Central glow */}
             <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
+                className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full"
                 style={{
-                    background: 'radial-gradient(ellipse, rgba(92,124,255,0.06) 0%, transparent 60%)',
+                    background: 'radial-gradient(ellipse, rgba(92,124,255,0.04) 0%, transparent 60%)',
                 }}
             />
         </div>
@@ -24,13 +27,24 @@ function SwapBackground() {
 }
 
 export default function SwapPage() {
+    const { txStatus } = useSwapStore();
+    const [showReceipt, setShowReceipt] = useState(false);
+
+    // Show receipt when swap succeeds
+    useEffect(() => {
+        if (txStatus === 'success') {
+            setShowReceipt(true);
+        }
+    }, [txStatus]);
+
     return (
         <div className="min-h-screen flex flex-col relative">
             <SwapBackground />
             <Navbar />
             <TokenSelector />
 
-            <main className="flex-1 relative z-10 flex flex-col items-center justify-center pt-24 pb-16 px-4">
+            <main className="flex-1 relative z-10 pt-24 pb-16 px-4">
+                {/* Page header */}
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -38,13 +52,45 @@ export default function SwapPage() {
                     className="text-center mb-8"
                 >
                     <h1 className="text-3xl font-bold text-text-primary mb-2">Swap Tokens</h1>
-                    <p className="text-sm text-text-muted">Find the best route across BNB Chain liquidity pools.</p>
+                    <p className="text-sm text-text-muted max-w-md mx-auto">
+                        Athena scans every liquidity pool on BNB Chain and routes your swap through the most efficient path.
+                    </p>
                 </motion.div>
 
-                <SwapCard />
+                {/* 3-column layout on desktop */}
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_minmax(480px,520px)_1fr] gap-6 items-start">
+                    {/* Left sidebar — DEX Comparison + Savings */}
+                    <div className="hidden lg:flex flex-col gap-4 order-1">
+                        <DexComparison />
+                        <AthenaSavings />
+                    </div>
+
+                    {/* Center — Swap Card */}
+                    <div className="order-2 flex justify-center">
+                        <SwapCard />
+                    </div>
+
+                    {/* Right sidebar — Swap History */}
+                    <div className="hidden lg:flex flex-col gap-4 order-3">
+                        <SwapHistory />
+                    </div>
+
+                    {/* Mobile: show panels below swap card */}
+                    <div className="lg:hidden order-4 flex flex-col gap-4">
+                        <DexComparison />
+                        <AthenaSavings />
+                        <SwapHistory />
+                    </div>
+                </div>
             </main>
 
             <Footer />
+
+            {/* Swap Receipt Modal */}
+            <SwapReceipt
+                isOpen={showReceipt}
+                onClose={() => setShowReceipt(false)}
+            />
         </div>
     );
 }

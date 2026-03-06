@@ -21,6 +21,10 @@ const useSwapStore = create((set, get) => ({
     // Transaction
     txStatus: 'idle', // idle | approving | swapping | success | error
     txHash: null,
+    txError: null,
+
+    // Quote freshness
+    quoteTimestamp: null,
 
     // Token selector modal
     selectorOpen: false,
@@ -39,6 +43,8 @@ const useSwapStore = create((set, get) => ({
     setDeadline: (deadline) => set({ deadline }),
     setTxStatus: (status) => set({ txStatus: status }),
     setTxHash: (hash) => set({ txHash: hash }),
+    setTxError: (error) => set({ txError: error }),
+    setQuoteTimestamp: (ts) => set({ quoteTimestamp: ts }),
     openSelector: (side) => set({ selectorOpen: true, selectorSide: side }),
     closeSelector: () => set({ selectorOpen: false }),
 
@@ -64,6 +70,8 @@ const useSwapStore = create((set, get) => ({
             error: null,
             txStatus: 'idle',
             txHash: null,
+            txError: null,
+            quoteTimestamp: null,
         }),
 }));
 

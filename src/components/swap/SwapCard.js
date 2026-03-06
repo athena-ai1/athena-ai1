@@ -31,7 +31,7 @@ export default function SwapCard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="w-full max-w-[480px]"
+            className="w-full max-w-[520px]"
         >
             <div className="skeu-panel overflow-hidden">
                 <div className="p-5 sm:p-6">
