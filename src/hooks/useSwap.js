@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
-import { parseUnits, maxUint256 } from 'viem';
+import { parseUnits } from 'viem';
 import useSwapStore from '@/stores/useSwapStore';
 import { ROUTER_ABI, ERC20_ABI } from '@/config/abis';
 import { WBNB_ADDRESS } from '@/config/tokens';
@@ -30,15 +30,16 @@ export default function useSwap() {
     }, [txSuccess, txError, writeError, txLoading, writePending, txStatus, setTxStatus]);
 
     const approve = async () => {
-        if (!route || !tokenIn || tokenIn.isNative) return;
+        if (!route || !tokenIn || tokenIn.isNative || !amountIn) return;
 
         try {
             setTxStatus('approving');
+            const amountInWei = parseUnits(amountIn, tokenIn.decimals);
             writeContract({
                 address: tokenIn.address,
                 abi: ERC20_ABI,
                 functionName: 'approve',
-                args: [route.dex.router, maxUint256],
+                args: [route.dex.router, amountInWei],
             });
         } catch (err) {
             console.error('Approval error:', err);
