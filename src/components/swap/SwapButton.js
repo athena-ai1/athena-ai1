@@ -8,6 +8,7 @@ import { parseUnits } from 'viem';
 import { useEffect } from 'react';
 import useSwapStore from '@/stores/useSwapStore';
 import useSwap from '@/hooks/useSwap';
+import useTokenBalances from '@/hooks/useTokenBalances';
 import { ERC20_ABI } from '@/config/abis';
 
 export default function SwapButton() {
@@ -18,6 +19,7 @@ export default function SwapButton() {
     } = useSwapStore();
 
     const { approve, swap, txSuccess, txHash } = useSwap();
+    const { balances } = useTokenBalances();
 
     const amountInWei = amountIn && tokenIn ? parseUnits(amountIn, tokenIn.decimals) : 0n;
 
@@ -114,6 +116,20 @@ export default function SwapButton() {
                 style: 'error',
             };
         }
+
+        const userBalance = balances[tokenIn.address]?.raw || balances[tokenIn.address.toLowerCase()]?.raw || 0n;
+        const hasInsufficientBalance = amountInWei > BigInt(userBalance);
+
+        if (hasInsufficientBalance && route) {
+            return {
+                text: `Insufficient ${tokenIn.symbol} balance`,
+                icon: <AlertCircle size={18} />,
+                disabled: true,
+                onClick: null,
+                style: 'error',
+            };
+        }
+
         if (route) {
             if (isApproveRequired) {
                 return {
