@@ -10,6 +10,7 @@ import DexComparison from '@/components/swap/DexComparison';
 import AthenaSavings from '@/components/swap/AthenaSavings';
 import SwapHistory from '@/components/swap/SwapHistory';
 import SwapReceipt from '@/components/swap/SwapReceipt';
+import AthenaAssistant from '@/components/swap/AthenaAssistant';
 import useSwapStore from '@/stores/useSwapStore';
 
 function SwapBackground() {
@@ -70,9 +71,10 @@ export default function SwapPage() {
                         <SwapCard />
                     </div>
 
-                    {/* Right sidebar — Swap History */}
+                    {/* Right sidebar — Swap History + AI */}
                     <div className="hidden lg:flex flex-col gap-4 order-3">
                         <SwapHistory />
+                        <AthenaAssistant />
                     </div>
 
                     {/* Mobile: show panels below swap card */}
@@ -80,6 +82,7 @@ export default function SwapPage() {
                         <DexComparison />
                         <AthenaSavings />
                         <SwapHistory />
+                        <AthenaAssistant />
                     </div>
                 </div>
             </main>

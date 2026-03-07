@@ -7,12 +7,17 @@ export function addSwapToHistory(entry) {
     if (typeof window === 'undefined') return;
     try {
         const history = getSwapHistory();
+
+        // Deduplicate by txHash
+        if (entry.txHash && history.some(h => h.txHash === entry.txHash)) {
+            return; // Already saved
+        }
+
         history.unshift({
             ...entry,
             id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
             timestamp: Date.now(),
         });
-        // Keep only the latest MAX_ENTRIES
         const trimmed = history.slice(0, MAX_ENTRIES);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
     } catch (e) {
