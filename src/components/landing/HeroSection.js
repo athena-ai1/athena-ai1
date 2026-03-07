@@ -11,14 +11,6 @@ const HeroScene = dynamic(() => import('./HeroScene'), {
     loading: () => <div className="absolute inset-0 bg-[#050507]" />,
 });
 
-const FLOATING_LABELS = [
-    { text: 'SWAP', x: '6%', y: '32%', opacity: 0.35 },
-    { text: 'LIQUIDITY', x: '4%', y: '62%', opacity: 0.25 },
-    { text: 'ROUTING', x: '90%', y: '28%', opacity: 0.3 },
-    { text: 'ANALYTICS', x: '87%', y: '65%', opacity: 0.25 },
-    { text: 'AI', x: '48%', y: '90%', opacity: 0.3 },
-    { text: 'DEFI', x: '12%', y: '82%', opacity: 0.2 },
-];
 
 export default function HeroSection() {
     const [mounted, setMounted] = useState(false);
@@ -31,26 +23,6 @@ export default function HeroSection() {
 
             {/* 3D Scene */}
             {mounted && <HeroScene />}
-
-            {/* Floating labels — monochrome */}
-            <div className="absolute inset-0 pointer-events-none hidden md:block">
-                {FLOATING_LABELS.map((label, i) => (
-                    <motion.span
-                        key={label.text}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: label.opacity }}
-                        transition={{ delay: 1.8 + i * 0.15, duration: 1 }}
-                        className="absolute text-[10px] font-mono font-bold tracking-[0.25em] uppercase"
-                        style={{
-                            left: label.x,
-                            top: label.y,
-                            color: '#FFFFFF',
-                        }}
-                    >
-                        {label.text}
-                    </motion.span>
-                ))}
-            </div>
 
             {/* Radial overlay for text readability */}
             <div
@@ -72,10 +44,7 @@ export default function HeroSection() {
                 >
                     <span className="text-white block">ATHENA</span>
                     <span
-                        className="block mt-1 text-transparent"
-                        style={{
-                            WebkitTextStroke: '2px rgba(255,255,255,0.85)',
-                        }}
+                        className="block mt-1 text-gray-300/80"
                     >
                         PROTOCOL
                     </span>
@@ -86,12 +55,10 @@ export default function HeroSection() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.7, duration: 0.6 }}
-                    className="text-sm sm:text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed"
+                    className="text-sm sm:text-base md:text-lg max-w-xl mx-auto mb-10"
                     style={{ color: 'rgba(255,255,255,0.55)' }}
                 >
-                    An intelligent swap routing engine that scans multiple DEXs,
-                    analyzes liquidity pools, and finds the optimal path for every trade
-                    — with AI-powered insights built in.
+                    An intelligent swap routing engine that scans multiple DEXs, analyzes liquidity pools, and finds the optimal path for every trade with AI powered insights built in.
                 </motion.p>
 
                 {/* CTA Buttons — Skeuomorphic white/dark */}
