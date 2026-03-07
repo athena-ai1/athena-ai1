@@ -26,7 +26,7 @@ export default function DexComparison() {
                     <h3 className="text-sm font-semibold text-text-primary">DEX Price Comparison</h3>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-2 max-h-[425px] overflow-y-scroll" style={{ scrollbarWidth: 'thin' }}>
                     {allRoutes.map((r, i) => {
                         const amount = parseFloat(r.amountOut || 0);
                         const diff = bestAmount > 0
