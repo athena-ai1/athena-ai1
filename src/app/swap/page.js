@@ -11,6 +11,9 @@ import AthenaSavings from '@/components/swap/AthenaSavings';
 import SwapHistory from '@/components/swap/SwapHistory';
 import SwapReceipt from '@/components/swap/SwapReceipt';
 import AthenaAssistant from '@/components/swap/AthenaAssistant';
+import TokenAnalytics from '@/components/swap/TokenAnalytics';
+import GasTracker from '@/components/swap/GasTracker';
+import PortfolioTracker from '@/components/swap/PortfolioTracker';
 import useSwapStore from '@/stores/useSwapStore';
 
 function SwapBackground() {
@@ -31,7 +34,6 @@ export default function SwapPage() {
     const { txStatus } = useSwapStore();
     const [showReceipt, setShowReceipt] = useState(false);
 
-    // Show receipt when swap succeeds
     useEffect(() => {
         if (txStatus === 'success') {
             setShowReceipt(true);
@@ -60,9 +62,11 @@ export default function SwapPage() {
 
                 {/* 3-column layout on desktop */}
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_minmax(480px,520px)_1fr] gap-6 items-start">
-                    {/* Left sidebar — DEX Comparison + Savings */}
+
+                    {/* Left sidebar */}
                     <div className="hidden lg:flex flex-col gap-4 order-1">
                         <DexComparison />
+                        <TokenAnalytics />
                         <AthenaSavings />
                     </div>
 
@@ -71,15 +75,20 @@ export default function SwapPage() {
                         <SwapCard />
                     </div>
 
-                    {/* Right sidebar — Swap History + AI */}
+                    {/* Right sidebar */}
                     <div className="hidden lg:flex flex-col gap-4 order-3">
+                        <GasTracker />
+                        <PortfolioTracker />
                         <SwapHistory />
                         <AthenaAssistant />
                     </div>
 
-                    {/* Mobile: show panels below swap card */}
+                    {/* Mobile: all panels stacked below */}
                     <div className="lg:hidden order-4 flex flex-col gap-4">
+                        <GasTracker />
                         <DexComparison />
+                        <TokenAnalytics />
+                        <PortfolioTracker />
                         <AthenaSavings />
                         <SwapHistory />
                         <AthenaAssistant />
@@ -89,7 +98,6 @@ export default function SwapPage() {
 
             <Footer />
 
-            {/* Swap Receipt Modal */}
             <SwapReceipt
                 isOpen={showReceipt}
                 onClose={() => setShowReceipt(false)}
