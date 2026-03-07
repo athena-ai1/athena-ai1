@@ -1,384 +1,275 @@
-'use client';
+import { useEffect, useRef } from "react";
 
-import { useRef, useMemo } from 'react';
-import { Canvas, useFrame, extend } from '@react-three/fiber';
-import * as THREE from 'three';
-
-/*
- * Reference image analysis:
- * — Large elliptical cylinder of vertical bars, viewed from above at ~30° tilt
- * — Bars are grouped in distinct color bands (cyan, green, yellow, red, purple)
- * — Multiple concentric rings of bars at different radii
- * — Thin concentric elliptical arc lines at the base (like orbital tracks)
- * — Bars glow / emit light — additive blending
- * — Slow rotation
- * — Very dense — hundreds of bars
- */
-
-// ─── Color palette matching the reference image ──────────────────────────
-const COLOR_BANDS = [
-    { start: 0.00, end: 0.12, color: '#00FFFF' },  // Cyan
-    { start: 0.12, end: 0.20, color: '#00FF88' },  // Green-cyan
-    { start: 0.20, end: 0.30, color: '#22CC44' },  // Green
-    { start: 0.30, end: 0.38, color: '#88DD00' },  // Yellow-green
-    { start: 0.38, end: 0.48, color: '#FFCC00' },  // Gold
-    { start: 0.48, end: 0.55, color: '#FF8800' },  // Orange
-    { start: 0.55, end: 0.65, color: '#FF2222' },  // Red
-    { start: 0.65, end: 0.72, color: '#FF0066' },  // Hot pink
-    { start: 0.72, end: 0.82, color: '#CC00FF' },  // Purple
-    { start: 0.82, end: 0.90, color: '#6633FF' },  // Indigo
-    { start: 0.90, end: 1.00, color: '#2266FF' },  // Blue
+// ─── Emotion segments (Plutchik wheel) ───────────────────────────────────
+const EMOTIONS = [
+  { label: "JOY",          startAngle: 0,    color: [255, 60,  60 ] },
+  { label: "ANTICIPATION", startAngle: 45,   color: [255, 140, 0  ] },
+  { label: "ANGER",        startAngle: 90,   color: [200, 0,   180] },
+  { label: "DISGUST",      startAngle: 135,  color: [130, 0,   255] },
+  { label: "SADNESS",      startAngle: 180,  color: [0,   120, 255] },
+  { label: "FEAR",         startAngle: 225,  color: [0,   200, 255] },
+  { label: "SURPRISE",     startAngle: 270,  color: [0,   255, 140] },
+  { label: "TRUST",        startAngle: 315,  color: [255, 200, 0  ] },
 ];
 
-function getBarColor(normalizedPos) {
-    for (const band of COLOR_BANDS) {
-        if (normalizedPos >= band.start && normalizedPos < band.end) {
-            return band.color;
-        }
+function lerpColor(c1, c2, t) {
+  return [
+    Math.round(c1[0] + (c2[0] - c1[0]) * t),
+    Math.round(c1[1] + (c2[1] - c1[1]) * t),
+    Math.round(c1[2] + (c2[2] - c1[2]) * t),
+  ];
+}
+
+function getColorAtAngle(deg) {
+  const norm = ((deg % 360) + 360) % 360;
+  for (let i = 0; i < EMOTIONS.length; i++) {
+    const curr = EMOTIONS[i];
+    const next = EMOTIONS[(i + 1) % EMOTIONS.length];
+    const start = curr.startAngle;
+    const end = next.startAngle > curr.startAngle ? next.startAngle : next.startAngle + 360;
+    const d = norm >= start ? norm : norm + 360;
+    if (d >= start && d < end) {
+      const t = (d - start) / (end - start);
+      return lerpColor(curr.color, next.color, t);
     }
-    return '#FFFFFF';
+  }
+  return [255, 255, 255];
 }
 
-// ─── Main data cylinder — the hero element ───────────────────────────────
-function DataCylinder({ barCount = 360, radius = 4.0, minH = 0.3, maxH = 3.5, rotSpeed = 0.04 }) {
-    const groupRef = useRef();
-    const meshRefs = useRef([]);
-
-    const bars = useMemo(() => {
-        const arr = [];
-        for (let i = 0; i < barCount; i++) {
-            const t = i / barCount; // 0..1 normalized position
-            const angle = t * Math.PI * 2;
-            const x = Math.cos(angle) * radius;
-            const z = Math.sin(angle) * radius;
-
-            // Height varies with noise-like pattern for organic look
-            const h = minH + (
-                Math.sin(i * 0.3) * 0.3 +
-                Math.sin(i * 0.7) * 0.25 +
-                Math.cos(i * 0.13) * 0.2 +
-                0.5
-            ) * (maxH - minH);
-
-            arr.push({ x, z, angle, height: h, t, color: getBarColor(t) });
-        }
-        return arr;
-    }, [barCount, radius, minH, maxH]);
-
-    useFrame((state) => {
-        if (groupRef.current) {
-            groupRef.current.rotation.y += rotSpeed * 0.006;
-        }
-        const time = state.clock.elapsedTime;
-        meshRefs.current.forEach((mesh, i) => {
-            if (!mesh) return;
-            const bar = bars[i];
-            // Gentle breathing wave
-            const wave = Math.sin(time * 0.5 + i * 0.03) * 0.15 + 1;
-            mesh.scale.y = wave;
-            // Subtle opacity pulse
-            mesh.material.opacity = 0.55 + Math.sin(time * 0.8 + i * 0.05) * 0.2;
-        });
-    });
-
-    return (
-        <group ref={groupRef}>
-            {bars.map((bar, i) => (
-                <mesh
-                    key={i}
-                    ref={el => (meshRefs.current[i] = el)}
-                    position={[bar.x, bar.height * 0.5, bar.z]}
-                    rotation={[0, bar.angle, 0]}
-                >
-                    <boxGeometry args={[0.035, bar.height, 0.015]} />
-                    <meshBasicMaterial
-                        color={bar.color}
-                        transparent
-                        opacity={0.65}
-                        blending={THREE.AdditiveBlending}
-                        depthWrite={false}
-                    />
-                </mesh>
-            ))}
-        </group>
-    );
+function buildBars(BAR_COUNT) {
+  return Array.from({ length: BAR_COUNT }, (_, i) => {
+    const t = i / BAR_COUNT;
+    const angleDeg = t * 360;
+    const segT = (t * 8) % 1;
+    const baseH = 0.15 + Math.sin(segT * Math.PI) * 0.85;
+    const noise = Math.sin(i * 0.31) * 0.09 + Math.cos(i * 0.17) * 0.07;
+    const normH = Math.max(0.05, baseH + noise);
+    return { angleDeg, normH, color: getColorAtAngle(angleDeg) };
+  });
 }
 
-// ─── Second ring — slightly inside, counter-rotating ─────────────────────
-function InnerRing({ barCount = 240, radius = 2.8, minH = 0.2, maxH = 2.0, rotSpeed = -0.03 }) {
-    const groupRef = useRef();
-    const meshRefs = useRef([]);
-
-    const bars = useMemo(() => {
-        const arr = [];
-        for (let i = 0; i < barCount; i++) {
-            const t = i / barCount;
-            const angle = t * Math.PI * 2;
-            const x = Math.cos(angle) * radius;
-            const z = Math.sin(angle) * radius;
-            const h = minH + (
-                Math.sin(i * 0.4 + 1.5) * 0.3 +
-                Math.cos(i * 0.2) * 0.25 +
-                0.4
-            ) * (maxH - minH);
-
-            // Offset color band to create visual depth
-            const shifted = (t + 0.3) % 1;
-            arr.push({ x, z, angle, height: h, t, color: getBarColor(shifted) });
-        }
-        return arr;
-    }, [barCount, radius, minH, maxH]);
-
-    useFrame((state) => {
-        if (groupRef.current) {
-            groupRef.current.rotation.y += rotSpeed * 0.006;
-        }
-        const time = state.clock.elapsedTime;
-        meshRefs.current.forEach((mesh, i) => {
-            if (!mesh) return;
-            const wave = Math.sin(time * 0.6 + i * 0.04 + 2) * 0.12 + 1;
-            mesh.scale.y = wave;
-            mesh.material.opacity = 0.4 + Math.sin(time * 0.7 + i * 0.06) * 0.15;
-        });
-    });
-
-    return (
-        <group ref={groupRef}>
-            {bars.map((bar, i) => (
-                <mesh
-                    key={i}
-                    ref={el => (meshRefs.current[i] = el)}
-                    position={[bar.x, bar.height * 0.5, bar.z]}
-                    rotation={[0, bar.angle, 0]}
-                >
-                    <boxGeometry args={[0.025, bar.height, 0.01]} />
-                    <meshBasicMaterial
-                        color={bar.color}
-                        transparent
-                        opacity={0.45}
-                        blending={THREE.AdditiveBlending}
-                        depthWrite={false}
-                    />
-                </mesh>
-            ))}
-        </group>
-    );
-}
-
-// ─── Third innermost ring — sparse accents ───────────────────────────────
-function CoreRing({ barCount = 100, radius = 1.6, minH = 0.1, maxH = 1.0, rotSpeed = 0.05 }) {
-    const groupRef = useRef();
-    const meshRefs = useRef([]);
-
-    const bars = useMemo(() => {
-        const arr = [];
-        for (let i = 0; i < barCount; i++) {
-            const t = i / barCount;
-            const angle = t * Math.PI * 2;
-            const x = Math.cos(angle) * radius;
-            const z = Math.sin(angle) * radius;
-            const h = minH + Math.random() * (maxH - minH);
-            const shifted = (t + 0.6) % 1;
-            arr.push({ x, z, angle, height: h, color: getBarColor(shifted) });
-        }
-        return arr;
-    }, [barCount, radius, minH, maxH]);
-
-    useFrame(() => {
-        if (groupRef.current) groupRef.current.rotation.y += rotSpeed * 0.006;
-    });
-
-    return (
-        <group ref={groupRef}>
-            {bars.map((bar, i) => (
-                <mesh
-                    key={i}
-                    ref={el => (meshRefs.current[i] = el)}
-                    position={[bar.x, bar.height * 0.5, bar.z]}
-                    rotation={[0, bar.angle, 0]}
-                >
-                    <boxGeometry args={[0.02, bar.height, 0.008]} />
-                    <meshBasicMaterial
-                        color={bar.color}
-                        transparent
-                        opacity={0.35}
-                        blending={THREE.AdditiveBlending}
-                        depthWrite={false}
-                    />
-                </mesh>
-            ))}
-        </group>
-    );
-}
-
-// ─── Concentric arc tracks at the base ───────────────────────────────────
-function OrbitalTracks({ ringCount = 8, maxRadius = 6 }) {
-    const groupRef = useRef();
-
-    useFrame(() => {
-        if (groupRef.current) groupRef.current.rotation.y += 0.0005;
-    });
-
-    const rings = useMemo(() => {
-        return Array.from({ length: ringCount }).map((_, i) => {
-            const r = 1.5 + (i / ringCount) * (maxRadius - 1.5);
-            const opacity = 0.03 + (i / ringCount) * 0.04;
-            return { radius: r, opacity };
-        });
-    }, [ringCount, maxRadius]);
-
-    return (
-        <group ref={groupRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
-            {rings.map((ring, i) => (
-                <mesh key={i}>
-                    <ringGeometry args={[ring.radius - 0.012, ring.radius, 128]} />
-                    <meshBasicMaterial
-                        color="#FFFFFF"
-                        transparent
-                        opacity={ring.opacity}
-                        side={THREE.DoubleSide}
-                        blending={THREE.AdditiveBlending}
-                        depthWrite={false}
-                    />
-                </mesh>
-            ))}
-
-            {/* Radial spoke lines */}
-            {Array.from({ length: 36 }).map((_, i) => {
-                const angle = (i / 36) * Math.PI * 2;
-                const points = [
-                    new THREE.Vector3(Math.cos(angle) * 1.2, Math.sin(angle) * 1.2, 0),
-                    new THREE.Vector3(Math.cos(angle) * maxRadius, Math.sin(angle) * maxRadius, 0),
-                ];
-                const geo = new THREE.BufferGeometry().setFromPoints(points);
-                return (
-                    <lineSegments key={`spoke-${i}`} geometry={geo}>
-                        <lineBasicMaterial color="#FFFFFF" transparent opacity={0.015} />
-                    </lineSegments>
-                );
-            })}
-        </group>
-    );
-}
-
-// ─── Glowing dots scattered around the rings ─────────────────────────────
-function GlowDots({ count = 60 }) {
-    const groupRef = useRef();
-
-    const dots = useMemo(() => {
-        return Array.from({ length: count }).map(() => {
-            const angle = Math.random() * Math.PI * 2;
-            const r = 1.5 + Math.random() * 4.5;
-            return {
-                x: Math.cos(angle) * r,
-                z: Math.sin(angle) * r,
-                y: (Math.random() - 0.5) * 0.4,
-                color: getBarColor(Math.random()),
-                size: 0.02 + Math.random() * 0.03,
-            };
-        });
-    }, [count]);
-
-    useFrame((state) => {
-        if (groupRef.current) groupRef.current.rotation.y += 0.001;
-    });
-
-    return (
-        <group ref={groupRef}>
-            {dots.map((dot, i) => (
-                <mesh key={i} position={[dot.x, dot.y, dot.z]}>
-                    <sphereGeometry args={[dot.size, 8, 8]} />
-                    <meshBasicMaterial
-                        color={dot.color}
-                        transparent
-                        opacity={0.6}
-                        blending={THREE.AdditiveBlending}
-                        depthWrite={false}
-                    />
-                </mesh>
-            ))}
-        </group>
-    );
-}
-
-// ─── Ambient particle field — depth & atmosphere ─────────────────────────
-function AmbientParticles({ count = 600 }) {
-    const pointsRef = useRef();
-
-    const positions = useMemo(() => {
-        const pos = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-            const angle = Math.random() * Math.PI * 2;
-            const r = 0.5 + Math.random() * 8;
-            const y = (Math.random() - 0.5) * 6;
-            pos[i * 3] = Math.cos(angle) * r;
-            pos[i * 3 + 1] = y;
-            pos[i * 3 + 2] = Math.sin(angle) * r;
-        }
-        return pos;
-    }, [count]);
-
-    useFrame(() => {
-        if (pointsRef.current) pointsRef.current.rotation.y += 0.0003;
-    });
-
-    return (
-        <points ref={pointsRef}>
-            <bufferGeometry>
-                <bufferAttribute attach="attributes-position" array={positions} count={count} itemSize={3} />
-            </bufferGeometry>
-            <pointsMaterial
-                size={0.015}
-                color="#FFFFFF"
-                transparent
-                opacity={0.15}
-                sizeAttenuation
-                blending={THREE.AdditiveBlending}
-                depthWrite={false}
-            />
-        </points>
-    );
-}
-
-// ─── Main scene ──────────────────────────────────────────────────────────
 export default function HeroScene() {
-    return (
-        <div className="absolute inset-0" style={{ zIndex: 0 }}>
-            <Canvas
-                camera={{ position: [0, 4.5, 7.5], fov: 42, near: 0.1, far: 50 }}
-                gl={{
-                    alpha: true,
-                    antialias: true,
-                    toneMapping: THREE.NoToneMapping,
-                }}
-                style={{ background: 'transparent' }}
-                dpr={[1, 2]}
-                onCreated={({ camera }) => {
-                    camera.lookAt(0, 0.5, 0);
-                }}
-            >
-                {/* Main group — tilted to match the elliptical perspective in the reference */}
-                <group rotation={[0.1, 0, 0]} position={[0, -0.5, 0]}>
+  const mainRef  = useRef(null);
+  const grainRef = useRef(null);
 
-                    {/* Outer data cylinder — 360 bars, the hero element */}
-                    <DataCylinder barCount={360} radius={4.0} minH={0.3} maxH={3.5} rotSpeed={0.04} />
+  // ── Main scene ─────────────────────────────────────────────────────────
+  useEffect(() => {
+    const canvas = mainRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let raf;
+    let rotation = 0;
+    const bars = buildBars(220);
 
-                    {/* Middle ring — 240 bars, counter-rotating */}
-                    <InnerRing barCount={240} radius={2.8} minH={0.2} maxH={2.0} rotSpeed={-0.03} />
+    const resize = () => {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
 
-                    {/* Core ring — 100 accent bars */}
-                    <CoreRing barCount={100} radius={1.6} minH={0.1} maxH={1.0} rotSpeed={0.05} />
+    const draw = (ts) => {
+      const time = ts * 0.001;
+      rotation += 0.0022;
 
-                    {/* Base orbital track lines */}
-                    <OrbitalTracks ringCount={10} maxRadius={6.5} />
+      const W = canvas.width;
+      const H = canvas.height;
 
-                    {/* Glowing dots on the base plane */}
-                    <GlowDots count={80} />
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, W, H);
 
-                    {/* Atmospheric particles */}
-                    <AmbientParticles count={600} />
-                </group>
-            </Canvas>
-        </div>
-    );
+      const cx = W * 0.5;
+      const cy = H * 0.54;
+      const RX = Math.min(W, H) * 0.36;
+      const RY = RX * 0.27;
+      const maxBarH = Math.min(W, H) * 0.28;
+
+      // ── orbital rings
+      for (let r = 0; r < 12; r++) {
+        const f = (r + 1) / 12;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, RX * (0.25 + f * 0.9), RY * (0.25 + f * 0.9), 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(140,155,255,${0.015 + f * 0.04})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+
+      // ── spokes
+      for (let s = 0; s < 36; s++) {
+        const a = (s / 36) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * RX * 0.12, cy + Math.sin(a) * RY * 0.12);
+        ctx.lineTo(cx + Math.cos(a) * RX * 1.06, cy + Math.sin(a) * RY * 1.06);
+        ctx.strokeStyle = "rgba(255,255,255,0.01)";
+        ctx.lineWidth = 0.4;
+        ctx.stroke();
+      }
+
+      // ── sort back→front by depth
+      const sorted = bars.map((bar) => {
+        const wa = (bar.angleDeg * Math.PI / 180) + rotation;
+        const depth = Math.sin(wa); // -1 back, +1 front
+        return { ...bar, wa, depth };
+      }).sort((a, b) => a.depth - b.depth);
+
+      // ── draw bars
+      for (const bar of sorted) {
+        const cosA = Math.cos(bar.wa);
+        const sinA = Math.sin(bar.wa);
+
+        const bx = cx + cosA * RX;
+        const by = cy + sinA * RY;
+
+        const depthFactor = 0.38 + (bar.depth + 1) * 0.31;
+        const wave = 1 + Math.sin(time * 0.5 + bar.angleDeg * 0.08) * 0.055;
+        const barH = bar.normH * maxBarH * depthFactor * wave;
+
+        const tx = bx;
+        const ty = by - barH;
+
+        const [r, g, b] = bar.color;
+        const br = 0.25 + (bar.depth + 1) * 0.38;
+        const alpha = (0.35 + (bar.depth + 1) * 0.28) * (0.72 + Math.sin(time * 0.6 + bar.angleDeg * 0.05) * 0.14);
+
+        const grad = ctx.createLinearGradient(bx, by, tx, ty);
+        grad.addColorStop(0,   `rgba(${Math.round(r*br)},${Math.round(g*br)},${Math.round(b*br)},0)`);
+        grad.addColorStop(0.35, `rgba(${Math.round(r*br)},${Math.round(g*br)},${Math.round(b*br)},${alpha * 0.5})`);
+        grad.addColorStop(1,   `rgba(${Math.round(r*br)},${Math.round(g*br)},${Math.round(b*br)},${alpha})`);
+
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(tx, ty);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 0.8 + (bar.depth + 1) * 0.45;
+        ctx.stroke();
+
+        // glowing tip
+        const dotR = 1.0 + (bar.depth + 1) * 1.1;
+        const grd = ctx.createRadialGradient(tx, ty, 0, tx, ty, dotR * 3);
+        grd.addColorStop(0, `rgba(${r},${g},${b},${alpha * 1.3})`);
+        grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.beginPath();
+        ctx.arc(tx, ty, dotR * 3, 0, Math.PI * 2);
+        ctx.fillStyle = grd;
+        ctx.fill();
+      }
+
+      // ── labels
+      ctx.font = "600 9px 'Courier New', monospace";
+
+      const lps = [
+        { label: "JOY",          x: cx,             y: cy + RY * 1.75, align: "center", color: EMOTIONS[0].color },
+        { label: "ANTICIPATION", x: cx + RX * 1.12, y: cy + RY * 1.4,  align: "left",   color: EMOTIONS[1].color },
+        { label: "ANGER",        x: cx + RX * 1.28, y: cy + RY * 0.1,  align: "left",   color: EMOTIONS[2].color },
+        { label: "DISGUST",      x: cx + RX * 1.12, y: cy - RY * 1.6,  align: "left",   color: EMOTIONS[3].color },
+        { label: "SADNESS",      x: cx,             y: cy - RY * 2.9,  align: "center", color: EMOTIONS[4].color },
+        { label: "FEAR",         x: cx - RX * 1.28, y: cy + RY * 0.1,  align: "right",  color: EMOTIONS[5].color },
+        { label: "SURPRISE",     x: cx - RX * 1.12, y: cy - RY * 1.6,  align: "right",  color: EMOTIONS[6].color },
+        { label: "TRUST",        x: cx - RX * 1.12, y: cy + RY * 1.4,  align: "right",  color: EMOTIONS[7].color },
+      ];
+
+      for (const lp of lps) {
+        const [r, g, b] = lp.color;
+        ctx.fillStyle = `rgba(${r},${g},${b},0.72)`;
+        ctx.textAlign  = lp.align;
+        ctx.fillText(lp.label, lp.x, lp.y);
+      }
+
+      raf = requestAnimationFrame(draw);
+    };
+
+    raf = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  // ── Film grain ─────────────────────────────────────────────────────────
+  useEffect(() => {
+    const canvas = grainRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let raf;
+    let frame = 0;
+
+    const resize = () => {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    // offscreen tiny canvas scaled up for cheap grain
+    const off = document.createElement("canvas");
+
+    const drawGrain = () => {
+      frame++;
+      if (frame % 3 === 0) {
+        const W = canvas.width, H = canvas.height;
+        const SCALE = 4;
+        const gW = Math.ceil(W / SCALE);
+        const gH = Math.ceil(H / SCALE);
+        off.width  = gW;
+        off.height = gH;
+        const octx = off.getContext("2d");
+        const img  = octx.createImageData(gW, gH);
+        const d    = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = (Math.random() * 2 - 1) * 255;
+          d[i] = d[i+1] = d[i+2] = 128 + v;
+          d[i+3] = Math.random() < 0.45 ? 0 : Math.floor(Math.random() * 20 + 4);
+        }
+        octx.putImageData(img, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(off, 0, 0, W, H);
+      }
+      raf = requestAnimationFrame(drawGrain);
+    };
+
+    drawGrain();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return (
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        width: "100vw",
+        height: "100vh",
+        background: "#000",
+        overflow: "hidden",
+        zIndex: 0,
+      }}
+    >
+      <canvas
+        ref={mainRef}
+        style={{
+          position: "absolute",
+          inset: 0,
+          display: "block",
+          width: "100%",
+          height: "100%",
+        }}
+      />
+      <canvas
+        ref={grainRef}
+        style={{
+          position: "absolute",
+          inset: 0,
+          display: "block",
+          width: "100%",
+          height: "100%",
+          mixBlendMode: "overlay",
+          opacity: 0.5,
+          pointerEvents: "none",
+        }}
+      />
+    </div>
+  );
 }
