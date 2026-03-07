@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Send, Loader2, Bot, User, Lightbulb, TrendingUp, Shield, Zap } from 'lucide-react';
 import useSwapStore from '@/stores/useSwapStore';
 import Image from 'next/image';
+import ReactMarkdown from 'react-markdown';
 
 const QUICK_PROMPTS = [
     { icon: <Lightbulb size={12} />, text: 'Analyze my swap', prompt: 'Analyze my current swap setup and suggest if this is a good trade.' },
@@ -107,7 +108,7 @@ export default function AthenaAssistant() {
                                 border: '1px solid rgba(92,124,255,0.3)',
                             }}
                         >
-                           <Image src="/agent.png" alt="agent" width={24} height={24} />
+                            <Image src="/agent.png" alt="agent" width={24} height={24} />
                         </div>
                         <h3 className="text-sm font-semibold text-text-primary">Athena AI</h3>
                         <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md"
@@ -168,7 +169,7 @@ export default function AthenaAssistant() {
                                                     className="w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 overflow-hidden"
                                                     style={{ background: 'linear-gradient(135deg, rgba(92,124,255,0.2), rgba(0,224,255,0.2))' }}
                                                 >
-                                                   <Image src="/agent.png" alt="agent" width={24} height={24} />
+                                                    <Image src="/agent.png" alt="agent" width={24} height={24} />
                                                 </div>
                                             )}
                                             <div
@@ -181,10 +182,30 @@ export default function AthenaAssistant() {
                                                     border: msg.role === 'user'
                                                         ? '1px solid rgba(92,124,255,0.2)'
                                                         : '1px solid rgba(255,255,255,0.05)',
-                                                    whiteSpace: 'pre-wrap',
+                                                    whiteSpace: msg.role === 'user' ? 'pre-wrap' : 'normal',
                                                 }}
                                             >
-                                                {msg.content}
+                                                {msg.role === 'assistant' ? (
+                                                    <ReactMarkdown
+                                                        components={{
+                                                            p: ({ node, ...props }) => <p className="mb-2 last:mb-0" {...props} />,
+                                                            ul: ({ node, ...props }) => <ul className="list-disc pl-4 mb-2 opacity-90" {...props} />,
+                                                            ol: ({ node, ...props }) => <ol className="list-decimal pl-4 mb-2 opacity-90" {...props} />,
+                                                            li: ({ node, ...props }) => <li className="mb-1" {...props} />,
+                                                            strong: ({ node, ...props }) => <strong className="font-semibold text-text-primary" {...props} />,
+                                                            code: ({ node, inline, ...props }) =>
+                                                                inline ? (
+                                                                    <code className="bg-white/10 px-1 py-0.5 rounded text-[10px] font-mono" {...props} />
+                                                                ) : (
+                                                                    <pre className="bg-black/40 p-2 rounded-lg text-[10px] font-mono overflow-x-auto mb-2"><code {...props} /></pre>
+                                                                )
+                                                        }}
+                                                    >
+                                                        {msg.content}
+                                                    </ReactMarkdown>
+                                                ) : (
+                                                    msg.content
+                                                )}
                                             </div>
                                             {msg.role === 'user' && (
                                                 <div
@@ -244,7 +265,7 @@ export default function AthenaAssistant() {
                             </div>
 
                             <p className="text-[9px] text-text-disabled text-center mt-2">
-                                Powered by Llama 4 Maverick · Not financial advice
+                                Powered by Athena AI · Not financial advice
                             </p>
                         </motion.div>
                     )}
