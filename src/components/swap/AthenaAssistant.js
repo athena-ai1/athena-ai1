@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Send, Loader2, Bot, User, Lightbulb, TrendingUp, Shield, Zap } from 'lucide-react';
 import useSwapStore from '@/stores/useSwapStore';
+import Image from 'next/image';
 
 const QUICK_PROMPTS = [
     { icon: <Lightbulb size={12} />, text: 'Analyze my swap', prompt: 'Analyze my current swap setup and suggest if this is a good trade.' },
@@ -100,13 +101,13 @@ export default function AthenaAssistant() {
                 >
                     <div className="flex items-center gap-2">
                         <div
-                            className="w-6 h-6 rounded-lg flex items-center justify-center"
+                            className="w-6 h-6 rounded-lg flex items-center justify-center overflow-hidden"
                             style={{
                                 background: 'linear-gradient(135deg, rgba(92,124,255,0.2), rgba(0,224,255,0.2))',
                                 border: '1px solid rgba(92,124,255,0.3)',
                             }}
                         >
-                            <Sparkles size={12} className="text-accent-primary" />
+                           <Image src="/agent.png" alt="agent" width={24} height={24} />
                         </div>
                         <h3 className="text-sm font-semibold text-text-primary">Athena AI</h3>
                         <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md"
@@ -164,10 +165,10 @@ export default function AthenaAssistant() {
                                         <div key={i} className={`flex gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                                             {msg.role === 'assistant' && (
                                                 <div
-                                                    className="w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5"
+                                                    className="w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 overflow-hidden"
                                                     style={{ background: 'linear-gradient(135deg, rgba(92,124,255,0.2), rgba(0,224,255,0.2))' }}
                                                 >
-                                                    <Bot size={10} className="text-accent-primary" />
+                                                   <Image src="/agent.png" alt="agent" width={24} height={24} />
                                                 </div>
                                             )}
                                             <div
