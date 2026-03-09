@@ -7,6 +7,8 @@ import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/landing/HeroSection';
 import FeaturesSection from '@/components/landing/FeaturesSection';
 import BentoSection from '@/components/landing/BentoSection';
+import EcosystemMarquee from '@/components/landing/EcosystemMarquee';
+import LiveProtocolStats from '@/components/landing/LiveProtocolStats';
 import Link from 'next/link';
 
 export default function Home() {
@@ -22,6 +24,12 @@ export default function Home() {
 
       {/* Bento Grid Section */}
       <BentoSection />
+
+      {/* Ecosystem Marquee */}
+      <EcosystemMarquee />
+
+      {/* Live Protocol Stats */}
+      <LiveProtocolStats />
 
       {/* CTA Section */}
       <section className="py-16 sm:py-24 px-4 border-t border-border/30 relative z-10">
