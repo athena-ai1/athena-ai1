@@ -49,7 +49,7 @@ function FaqItem({ faq, isOpen, onToggle, index }) {
                     onClick={onToggle}
                     className="w-full flex items-center justify-between p-5 md:p-6 text-left relative z-10 group bg-[#111116] active:bg-[#0E0E12] transition-colors"
                 >
-                    <span className="text-[14px] md:text-[15px] font-bold text-[#EAEAEA] tracking-wide pr-8">
+                    <span className="text-[14px] md:text-[15px] font-medium text-[#EAEAEA] tracking-wide pr-8">
                         {faq.question}
                     </span>
 
@@ -106,7 +106,7 @@ export default function FaqSection() {
     const [openIndex, setOpenIndex] = useState(0);
 
     return (
-        <section ref={sectionRef} className="relative py-24 sm:py-32 bg-[#050507] overflow-hidden">
+        <section ref={sectionRef} className="relative py-24 bg-[#050507] overflow-hidden">
 
             {/* Subtle radial background lighting */}
             <div className="absolute top-[30%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.015)_0%,transparent_60%)] pointer-events-none" />
@@ -118,12 +118,7 @@ export default function FaqSection() {
                     transition={{ duration: 0.8 }}
                     className="text-center mb-16"
                 >
-                    {/* Skeuomorphic Icon Header */}
-                    <div className="inline-flex items-center justify-center w-12 h-12 mb-6 rounded-[12px] bg-[#111116] border border-[#222] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_4px_15px_rgba(0,0,0,0.6)]">
-                        <BsChatSquareQuote className="text-[#AAA] text-xl" />
-                    </div>
-
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EAEAEA] tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#EAEAEA]">
                         Frequently Asked Questions
                     </h2>
                     <p className="mt-6 text-[#777] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
@@ -149,7 +144,7 @@ export default function FaqSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.6 }}
-                    className="mt-12 text-center"
+                    className="mt-12 text-center hidden"
                 >
                     <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-4 rounded-[16px] bg-[#0A0A0E] border border-[#1A1A22] shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]">
                         <span className="text-[13px] text-[#666] font-mono uppercase tracking-widest">Still have questions?</span>
