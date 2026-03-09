@@ -1,57 +1,44 @@
 'use client';
 
-import { Zap, Github, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Footer() {
     return (
-        <footer className="border-t border-border mt-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                    {/* Brand */}
-                    <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center"
-                            style={{ background: 'linear-gradient(135deg, #5C7CFF, #00E0FF)' }}
-                        >
-                            <Zap size={14} className="text-white" strokeWidth={2.5} />
+        <footer className="relative py-8 bg-[#050507] border-t border-[#111116] mt-auto overflow-hidden">
+            <div className="max-w-[1000px] mx-auto px-4 relative z-10">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+
+                    {/* Brand / Logo */}
+                    <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-[8px] flex items-center justify-center bg-[#111116] border border-[#222] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_2px_5px_rgba(0,0,0,0.4)]">
+                            {/* Simple minimal geometric logo or Athena text */}
+                            <div className="w-3 h-3 bg-[#EAEAEA] rounded-[2px]" />
                         </div>
-                        <span className="text-sm font-semibold text-text-secondary">
-                            Athena Protocol
+                        <span className="text-[14px] font-bold text-[#EAEAEA] tracking-widest uppercase">
+                            Athena
                         </span>
-                        <span className="text-xs text-text-muted">v1.0</span>
                     </div>
 
-                    {/* Links */}
-                    <div className="flex items-center gap-6">
-                        <a href="https://bscscan.com" target="_blank" rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-xs text-text-muted hover:text-text-secondary transition-colors"
+                    {/* Navigation Links - Skeuomorphic Pills */}
+                    <div className="flex items-center flex-wrap justify-center gap-3 flex-row">
+                        <Link href="/swap"
+                            className="px-4 py-2 rounded-[8px] bg-[#0A0A0E] border border-[#1A1A22] text-[12px] font-bold text-[#888] uppercase tracking-widest hover:text-[#EAEAEA] hover:bg-[#111116] hover:border-[#333] transition-all duration-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02),0_2px_5px_rgba(0,0,0,0.3)] active:translate-y-[1px]"
                         >
-                            <ExternalLink size={12} />
+                            Swap
+                        </Link>
+
+                        <a href="https://bscscan.com" target="_blank" rel="noopener noreferrer"
+                            className="px-4 py-2 rounded-[8px] bg-[#0A0A0E] border border-[#1A1A22] text-[12px] font-bold text-[#888] uppercase tracking-widest hover:text-[#EAEAEA] hover:bg-[#111116] hover:border-[#333] transition-all duration-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02),0_2px_5px_rgba(0,0,0,0.3)] active:translate-y-[1px]"
+                        >
                             BscScan
                         </a>
-                        <a href="#" className="flex items-center gap-1.5 text-xs text-text-muted hover:text-text-secondary transition-colors">
-                            <Github size={12} />
-                            GitHub
+
+                        <a href="https://x.com/athena_protocol" target="_blank" rel="noopener noreferrer"
+                            className="px-4 py-2 rounded-[8px] bg-[#0A0A0E] border border-[#1A1A22] text-[12px] font-bold text-[#888] uppercase tracking-widest hover:text-[#EAEAEA] hover:bg-[#111116] hover:border-[#333] transition-all duration-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02),0_2px_5px_rgba(0,0,0,0.3)] active:translate-y-[1px]"
+                        >
+                            Follow on X
                         </a>
                     </div>
-
-                    {/* Chain Badge */}
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg"
-                        style={{
-                            background: 'rgba(255,170,0,0.08)',
-                            border: '1px solid rgba(255,170,0,0.15)',
-                        }}
-                    >
-                        <div className="w-2 h-2 rounded-full bg-warning"
-                            style={{ boxShadow: '0 0 6px rgba(255,170,0,0.4)' }}
-                        />
-                        <span className="text-xs font-mono text-warning">BNB Chain</span>
-                    </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-border/50 text-center">
-                    <p className="text-xs text-text-disabled">
-                        Athena Protocol does not hold or custody user funds. All swaps are executed directly on-chain.
-                    </p>
                 </div>
             </div>
         </footer>
