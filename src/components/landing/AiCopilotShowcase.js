@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { Sparkles, ArrowDown, ShieldCheck, Zap, Bot, User } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
+import SwapCard from '../swap/SwapCard';
 
 export default function AiCopilotShowcase() {
     const sectionRef = useRef(null);
@@ -28,7 +30,7 @@ export default function AiCopilotShowcase() {
     }, [isInView]);
 
     return (
-        <section ref={sectionRef} className="relative py-24 sm:py-32 bg-[#050507] overflow-hidden">
+        <section ref={sectionRef} className="relative py-20 bg-[#050507] overflow-hidden">
 
             {/* Extremely subtle radial background lighting (NOT linear gradients) */}
             <div className="absolute top-[40%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_0%,transparent_60%)] pointer-events-none" />
@@ -38,12 +40,12 @@ export default function AiCopilotShowcase() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 0.8 }}
-                    className="text-center mb-16 md:mb-24"
+                    className="text-center mb-10 md:mb-16"
                 >
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EAEAEA] tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#EAEAEA] tracking-tight">
                         Your Personal Trading Copilot
                     </h2>
-                    <p className="mt-6 text-[#777] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    <p className="mt-6 text-[#777] max-w-2xl mx-auto text-sm">
                         Athena doesn't just route your trades it analyzes them. Get real time qualitative insights, optimal routing strategy explanations, and smart contract security checks before you ever sign a transaction.
                     </p>
                 </motion.div>
@@ -57,8 +59,8 @@ export default function AiCopilotShowcase() {
                         {/* Header Area - Solid Top Bar */}
                         <div className="flex items-center gap-4 px-6 py-4 bg-[#15151A] border-b border-[#222] shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative z-10">
                             {/* Skeuomorphic Avatar */}
-                            <div className="w-10 h-10 shrink-0 rounded-[10px] bg-[#1A1A22] border border-[#333] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_2px_4px_rgba(0,0,0,0.5)] flex items-center justify-center">
-                                <Bot size={20} className="text-[#DDD]" />
+                            <div className="w-10 h-10 shrink-0 rounded-[10px] bg-[#1A1A22] border border-[#333] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_2px_4px_rgba(0,0,0,0.5)] flex items-center justify-center overflow-hidden">
+                               <Image src="/agent.png" alt="Logo" width={40} height={40} />
                             </div>
                             <div>
                                 <h3 className="text-[13px] font-bold text-white tracking-[0.05em] uppercase">Athena Intelligence</h3>
@@ -103,8 +105,8 @@ export default function AiCopilotShowcase() {
                                         exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.2 } }}
                                         className="flex gap-4 max-w-[85%]"
                                     >
-                                        <div className="w-8 h-8 shrink-0 rounded-[8px] bg-[#111116] border border-[#333] flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
-                                            <Bot size={14} className="text-[#AAA]" />
+                                        <div className="w-8 h-8 shrink-0 rounded-[8px] bg-[#111116] border border-[#333] flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] overflow-hidden">
+                                           <Image src="/agent.png" alt="Logo" width={40} height={40} />
                                         </div>
                                         <div className="px-5 py-3 rounded-[12px] rounded-tl-sm bg-[#0E0E12] border border-[#1A1A22] flex items-center gap-4">
                                             <div className="flex gap-1.5 items-center h-5">
@@ -203,160 +205,16 @@ export default function AiCopilotShowcase() {
                     </div>
 
                     {/* RIGHT: The Swap Interface Mock */}
-                    <div className="lg:col-span-5 order-1 lg:order-2">
-                        {/* Skeuomorphic Base Panel */}
-                        <div className="relative rounded-[20px] p-6 lg:p-8 bg-[#15151A] border border-[#2A2A35] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_20px_60px_rgba(0,0,0,0.8)]">
-
-                            <div className="relative z-10">
-                                <div className="flex items-center justify-between mb-8">
-                                    <h3 className="text-[14px] font-bold text-white tracking-[0.1em] uppercase">Swap</h3>
-                                    <div className="flex gap-2">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-[#333]" />
-                                        <div className="w-1.5 h-1.5 rounded-full bg-[#333]" />
-                                        <div className="w-1.5 h-1.5 rounded-full bg-[#333]" />
-                                    </div>
-                                </div>
-
-                                {/* You Pay Input - Inset Cutout */}
-                                <div className="mb-2 p-5 rounded-[12px] bg-[#0A0A0E] border border-[#1A1A22] shadow-[inset_0_4px_15px_rgba(0,0,0,0.6)]">
-                                    <div className="flex justify-between text-[10px] text-[#666] mb-4">
-                                        <span className="font-mono uppercase tracking-[0.1em]">You Pay</span>
-                                        <span className="font-mono">Balance: 14.5</span>
-                                    </div>
-                                    <div className="flex justify-between items-center">
-                                        <span className="text-3xl font-medium text-[#EAEAEA] font-mono tracking-tight">10.0</span>
-                                        {/* Token Selector Button - Raised */}
-                                        <div className="flex items-center gap-2 px-3 py-2 rounded-[8px] bg-[#1A1A22] border border-[#2A2A35] shadow-[0_2px_5px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)] cursor-default">
-                                            <div className="w-5 h-5 relative rounded-full overflow-hidden bg-[#F3BA2F] shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
-                                                <div className="absolute inset-0 flex items-center justify-center">
-                                                    <div className="w-2.5 h-2.5 bg-white shadow-sm relative rotate-45 transform scale-y-75" />
-                                                </div>
-                                            </div>
-                                            <span className="text-[13px] font-bold text-white">BNB</span>
-                                            <ArrowDown size={12} className="text-[#666] ml-1" />
-                                        </div>
-                                    </div>
-                                    <div className="mt-2 text-[11px] text-[#555] font-mono">~$6,450.00</div>
-                                </div>
-
-                                {/* Arrow down / Route loading - Floating element */}
-                                <div className="relative h-4 flex items-center justify-center -my-2 z-20">
-                                    <div className="absolute w-10 h-10 rounded-[10px] bg-[#1A1A22] border-[4px] border-[#15151A] shadow-[0_4px_10px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)] flex items-center justify-center">
-                                        {step === 2 || step === 3 ? (
-                                            <div className="w-4 h-4 rounded-sm border-[2px] border-[#444] border-t-[#888] animate-spin" />
-                                        ) : (
-                                            <ArrowDown size={14} className="text-[#888]" />
-                                        )}
-                                    </div>
-                                </div>
-
-                                {/* You Receive Input - Inset Cutout with dynamic border */}
-                                <div className="p-5 rounded-[12px] bg-[#0A0A0E] border-[2px] transition-colors duration-500 shadow-[inset_0_4px_15px_rgba(0,0,0,0.6)] relative overflow-hidden"
-                                    style={{ borderColor: step >= 4 ? '#10B981' : '#1A1A22' }}
-                                >
-                                    <div className="flex justify-between text-[10px] text-[#666] mb-4 relative z-10">
-                                        <span className="font-mono uppercase tracking-[0.1em]">You Receive</span>
-                                        <AnimatePresence>
-                                            {step >= 4 && (
-                                                <motion.span
-                                                    initial={{ opacity: 0, x: 10 }}
-                                                    animate={{ opacity: 1, x: 0 }}
-                                                    className="font-mono text-[#10B981] font-bold uppercase tracking-widest text-[9px] bg-[#10B981]/10 px-2 py-0.5 rounded-sm border border-[#10B981]/30"
-                                                >
-                                                    Optimal
-                                                </motion.span>
-                                            )}
-                                        </AnimatePresence>
-                                    </div>
-                                    <div className="flex justify-between items-center relative z-10">
-                                        <div className="flex-1">
-                                            {step < 3 ? (
-                                                <span className="text-3xl font-medium text-[#333] font-mono tracking-tight">0.0</span>
-                                            ) : (
-                                                <motion.span
-                                                    initial={{ opacity: 0, y: 10 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    className="text-3xl font-bold text-white font-mono tracking-tight"
-                                                >
-                                                    3,428.12
-                                                </motion.span>
-                                            )}
-                                        </div>
-                                        <div className="flex items-center gap-2 px-3 py-2 rounded-[8px] bg-[#1A1A22] border border-[#2A2A35] shadow-[0_2px_5px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.05)] shrink-0 cursor-default">
-                                            <div className="w-5 h-5 relative rounded-full overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] bg-[#0ED1BE]">
-                                                <Image src="https://cryptologos.cc/logos/pancakeswap-cake-logo.png" alt="CAKE" fill className="object-cover" unoptimized />
-                                            </div>
-                                            <span className="text-[13px] font-bold text-white">CAKE</span>
-                                            <ArrowDown size={12} className="text-[#666] ml-1" />
-                                        </div>
-                                    </div>
-                                    {step >= 4 && (
-                                        <motion.div
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1 }}
-                                            className="mt-2 text-[11px] text-[#555] font-mono relative z-10 flex items-center justify-between"
-                                        >
-                                            <span>~$6,448.50</span>
-                                            <span className="text-[#10B981] font-bold">+ $4.50 (vs direct)</span>
-                                        </motion.div>
-                                    )}
-                                </div>
-
-                                {/* Execute Button - Heavy Skeuomorphic Button */}
-                                <div className="mt-8">
-                                    <button
-                                        className="w-full py-4 rounded-[10px] font-bold text-[13px] tracking-[0.1em] uppercase transition-all duration-300 relative overflow-hidden group border"
-                                        style={{
-                                            background: step >= 4 ? '#EAEAEA' : '#1A1A22',
-                                            borderColor: step >= 4 ? '#FFFFFF' : '#2A2A35',
-                                            color: step >= 4 ? '#050507' : '#555',
-                                            boxShadow: step >= 4
-                                                ? 'inset 0 -3px 0 rgba(0,0,0,0.2), 0 4px 15px rgba(234,234,234,0.2)'
-                                                : 'inset 0 1px 0 rgba(255,255,255,0.02), 0 4px 10px rgba(0,0,0,0.4)',
-                                            transform: 'translateY(0)',
-                                        }}
-                                        disabled={step < 4}
-                                    >
-                                        <span className="relative z-10">{step < 4 ? 'Awaiting AI Analysis' : 'Execute Trade'}</span>
-
-                                        {/* Button depress effect on active state */}
-                                        {step >= 4 && (
-                                            <style>{`
-                                                button:active {
-                                                    transform: translateY(2px) !important;
-                                                    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2) !important;
-                                                }
-                                            `}</style>
-                                        )}
-                                    </button>
-                                </div>
-
-                                {/* Route visualization under button */}
-                                <AnimatePresence>
-                                    {step >= 4 && (
-                                        <motion.div
-                                            initial={{ opacity: 0, height: 0 }}
-                                            animate={{ opacity: 1, height: 'auto' }}
-                                            className="mt-5 pt-5 border-t border-[#222] overflow-hidden"
-                                        >
-                                            <div className="flex items-center justify-between text-[10px] font-mono text-[#555] uppercase tracking-widest">
-                                                <span>Route Path</span>
-                                                <div className="flex items-center gap-1.5 font-bold">
-                                                    <span>BNB</span>
-                                                    <ArrowDown size={10} className="-rotate-90 text-[#333]" />
-                                                    <span className="text-[#888]">PCS</span>
-                                                    <ArrowDown size={10} className="-rotate-90 text-[#333]" />
-                                                    <span>BUSD</span>
-                                                    <ArrowDown size={10} className="-rotate-90 text-[#333]" />
-                                                    <span className="text-[#888]">BSW</span>
-                                                    <ArrowDown size={10} className="-rotate-90 text-[#333]" />
-                                                    <span>CAKE</span>
-                                                </div>
-                                            </div>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
+                    <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center justify-center w-full">
+                        <div className="w-full max-w-[520px] relative pointer-events-none opacity-90 scale-95 lg:scale-100 origin-center">
+                            <div className="absolute inset-0 z-50 rounded-3xl" />
+                            <SwapCard />
+                        </div>
+                        <div className="mt-8 relative z-10">
+                            <Link href="/swap" className="px-8 py-4 inline-flex items-center gap-2 rounded-xl font-bold text-sm tracking-wide bg-[#10B981] text-black shadow-[0_4px_15px_rgba(16,185,129,0.4),inset_0_2px_4px_rgba(255,255,255,0.4)] hover:scale-105 transition-all duration-200 uppercase pointer-events-auto">
+                                Go to Swap
+                                <ArrowDown size={16} className="-rotate-90" />
+                            </Link>
                         </div>
                     </div>
 

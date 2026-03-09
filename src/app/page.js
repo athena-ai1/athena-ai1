@@ -10,6 +10,7 @@ import BentoSection from '@/components/landing/BentoSection';
 import EcosystemMarquee from '@/components/landing/EcosystemMarquee';
 import LiveProtocolStats from '@/components/landing/LiveProtocolStats';
 import AiCopilotShowcase from '@/components/landing/AiCopilotShowcase';
+import FaqSection from '@/components/landing/FaqSection';
 import Link from 'next/link';
 
 export default function Home() {
@@ -34,6 +35,9 @@ export default function Home() {
 
       {/* AI Copilot Showcase */}
       <AiCopilotShowcase />
+
+      {/* FAQ Section */}
+      <FaqSection />
 
       {/* CTA Section */}
       <section className="py-16 sm:py-24 px-4 border-t border-border/30 relative z-10">
