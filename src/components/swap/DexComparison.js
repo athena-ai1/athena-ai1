@@ -23,7 +23,7 @@ export default function DexComparison() {
             <div className="p-4">
                 <div className="flex items-center gap-2 mb-4">
                     <TrendingUp size={14} className="text-accent-primary" />
-                    <h3 className="text-sm font-semibold text-text-primary">DEX Price Comparison</h3>
+                    <h3 className="text-sm heading font-semibold text-text-primary">DEX Price Comparison</h3>
                 </div>
 
                 <div className="space-y-2 max-h-[425px] overflow-y-scroll" style={{ scrollbarWidth: 'thin' }}>

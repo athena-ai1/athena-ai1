@@ -81,7 +81,7 @@ export default function GasTracker() {
                 <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                         <Fuel size={14} style={{ color: config.color }} />
-                        <h3 className="text-sm font-semibold text-text-primary">Gas Tracker</h3>
+                        <h3 className="text-sm heading font-semibold text-text-primary">Gas Tracker</h3>
                     </div>
                     <span
                         className="text-[9px] font-bold px-1.5 py-0.5 rounded-md"

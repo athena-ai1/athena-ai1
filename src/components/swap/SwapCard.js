@@ -37,7 +37,7 @@ export default function SwapCard() {
                 <div className="p-5 sm:p-6">
                     {/* Header */}
                     <div className="flex items-center justify-between mb-5">
-                        <h2 className="text-lg font-semibold text-text-primary">Swap</h2>
+                        <h2 className="text-lg heading font-semibold text-text-primary">Swap</h2>
                         <SwapSettings />
                     </div>
 
@@ -58,7 +58,7 @@ export default function SwapCard() {
                                         setAmountIn(val);
                                     }
                                 }}
-                                className="flex-1 min-w-0 bg-transparent text-2xl sm:text-3xl font-semibold text-text-primary outline-none placeholder:text-text-disabled font-mono"
+                                className="flex-1 heading min-w-0 bg-transparent text-2xl sm:text-3xl font-semibold text-text-primary outline-none placeholder:text-text-disabled font-mono"
                             />
                             <button
                                 onClick={() => openSelector('in')}
@@ -111,7 +111,7 @@ export default function SwapCard() {
                                 {loading ? (
                                     <div className="h-8 w-24 sm:w-40 rounded-lg shimmer" />
                                 ) : (
-                                    <div className="text-2xl sm:text-3xl font-semibold font-mono truncate"
+                                    <div className="text-2xl sm:text-3xl font-semibold heading truncate"
                                         style={{ color: amountOut ? '#F1F3F7' : '#4A4D55' }}
                                         title={amountOut || '0.0'}
                                     >

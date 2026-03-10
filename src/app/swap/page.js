@@ -54,8 +54,8 @@ export default function SwapPage() {
                     transition={{ duration: 0.4 }}
                     className="text-center mb-8"
                 >
-                    <h1 className="text-3xl font-bold text-text-primary mb-2">Swap Tokens</h1>
-                    <p className="text-sm text-text-muted max-w-md mx-auto">
+                    <h1 className="text-3xl font-semibold heading text-text-primary mb-2">Swap Tokens</h1>
+                    <p className="text-sm text-balance text-text-muted max-w-md mx-auto">
                         Athena scans every liquidity pool on BNB Chain and routes your swap through the most efficient path.
                     </p>
                 </motion.div>

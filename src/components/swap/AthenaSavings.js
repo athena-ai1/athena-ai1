@@ -57,7 +57,7 @@ export default function AthenaSavings() {
             <div className="p-4">
                 <div className="flex items-center gap-2 mb-4">
                     <Zap size={14} style={{ color: '#FFB800' }} />
-                    <h3 className="text-sm font-semibold text-text-primary">How Athena Saves You</h3>
+                    <h3 className="text-sm heading font-semibold text-text-primary">How Athena Saves You</h3>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">

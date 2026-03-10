@@ -48,7 +48,7 @@ export default function TokenAnalytics() {
             <div className="p-4">
                 <div className="flex items-center gap-2 mb-3">
                     <Activity size={14} className="text-accent-primary" />
-                    <h3 className="text-sm font-semibold text-text-primary">Token Analytics</h3>
+                    <h3 className="text-sm heading font-semibold text-text-primary">Token Analytics</h3>
                 </div>
 
                 {/* Tab switcher */}

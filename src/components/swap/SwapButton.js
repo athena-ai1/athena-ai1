@@ -215,7 +215,7 @@ export default function SwapButton() {
             whileTap={!config.disabled ? { y: 1, scale: 0.98 } : {}}
             onClick={config.onClick}
             disabled={config.disabled}
-            className="w-full py-4 rounded-2xl text-base font-semibold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+            className="w-full py-4 heading rounded-2xl text-base font-semibold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
             style={styleMap[config.style]}
         >
             {config.icon}

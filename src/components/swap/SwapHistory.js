@@ -31,7 +31,7 @@ export default function SwapHistory() {
                 <div className="p-4">
                     <div className="flex items-center gap-2 mb-4">
                         <History size={14} className="text-accent-primary" />
-                        <h3 className="text-sm font-semibold text-text-primary">Swap History</h3>
+                        <h3 className="text-sm heading font-semibold text-text-primary">Swap History</h3>
                     </div>
                     <div className="flex flex-col items-center justify-center py-8 text-center">
                         <History size={32} className="text-text-disabled mb-3" />
@@ -54,7 +54,7 @@ export default function SwapHistory() {
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
                         <History size={14} className="text-accent-primary" />
-                        <h3 className="text-sm font-semibold text-text-primary">Swap History</h3>
+                        <h3 className="text-sm heading font-semibold text-text-primary">Swap History</h3>
                         <span className="text-[10px] px-1.5 py-0.5 rounded-md font-mono"
                             style={{ background: 'rgba(92,124,255,0.1)', color: '#5C7CFF' }}
                         >

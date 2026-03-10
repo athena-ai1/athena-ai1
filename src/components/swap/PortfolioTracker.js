@@ -49,7 +49,7 @@ export default function PortfolioTracker() {
                 <div className="p-4">
                     <div className="flex items-center gap-2 mb-3">
                         <Wallet size={14} className="text-accent-primary" />
-                        <h3 className="text-sm font-semibold text-text-primary">Portfolio</h3>
+                        <h3 className="text-sm heading font-semibold text-text-primary">Portfolio</h3>
                     </div>
                     <div className="flex flex-col items-center justify-center py-6 text-center">
                         <Wallet size={28} className="text-text-disabled mb-2" />
@@ -103,7 +103,7 @@ export default function PortfolioTracker() {
                 <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
                         <PieChart size={14} className="text-accent-primary" />
-                        <h3 className="text-sm font-semibold text-text-primary">Portfolio</h3>
+                        <h3 className="text-sm heading font-semibold text-text-primary">Portfolio</h3>
                     </div>
                     {totalValue > 0 && (
                         <span className="text-xs font-mono font-bold text-text-primary">

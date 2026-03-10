@@ -110,7 +110,7 @@ export default function AthenaAssistant() {
                         >
                             <Image src="/agent.png" alt="agent" width={24} height={24} />
                         </div>
-                        <h3 className="text-sm font-semibold text-text-primary">Athena AI</h3>
+                        <h3 className="text-sm heading font-semibold text-text-primary">Athena AI</h3>
                         <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md"
                             style={{ background: 'rgba(92,124,255,0.1)', color: '#5C7CFF' }}
                         >
