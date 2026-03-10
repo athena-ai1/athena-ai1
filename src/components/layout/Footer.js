@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Footer() {
@@ -10,13 +11,7 @@ export default function Footer() {
 
                     {/* Brand / Logo */}
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-[8px] flex items-center justify-center bg-[#111116] border border-[#222] shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_2px_5px_rgba(0,0,0,0.4)]">
-                            {/* Simple minimal geometric logo or Athena text */}
-                            <div className="w-3 h-3 bg-[#EAEAEA] rounded-[2px]" />
-                        </div>
-                        <span className="text-[14px] font-bold text-[#EAEAEA] tracking-widest uppercase">
-                            Athena
-                        </span>
+                       <Image src="/logo.png" alt="Logo" width={140} height={80} />
                     </div>
 
                     {/* Navigation Links - Skeuomorphic Pills */}
