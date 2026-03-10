@@ -42,7 +42,7 @@ export default function AiCopilotShowcase() {
                     transition={{ duration: 0.8 }}
                     className="text-center mb-10 md:mb-16"
                 >
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#EAEAEA] tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#EAEAEA] heading">
                         Your Personal Trading Copilot
                     </h2>
                     <p className="mt-6 text-[#777] max-w-2xl mx-auto text-sm">

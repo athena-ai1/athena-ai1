@@ -71,7 +71,7 @@ export default function FeaturesSection() {
                     viewport={{ once: true }}
                     className="text-center mb-20"
                 >
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight uppercase">
+                    <h2 className="text-3xl heading sm:text-4xl md:text-5xl font-bold text-white ">
                         Technical Path
                     </h2>
                 </motion.div>
@@ -142,7 +142,7 @@ export default function FeaturesSection() {
                                                 <div className={`transition-colors duration-500 ${isHovered ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'text-[#555]'}`}>
                                                     {layer.icon}
                                                 </div>
-                                                <span className={`text-[15px] tracking-[0.15em] font-bold uppercase transition-colors duration-500 ${isHovered ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]' : 'text-[#777]'}`}>
+                                                <span className={`text-[15px] heading tracking-[0.15em] font-bold uppercase transition-colors duration-500 ${isHovered ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]' : 'text-[#777]'}`}>
                                                     {layer.title}
                                                 </span>
                                             </div>

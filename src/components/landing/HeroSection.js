@@ -40,7 +40,7 @@ export default function HeroSection() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4, duration: 0.8 }}
-                    className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold leading-[0.92] mb-5 tracking-tight"
+                    className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold heading leading-[0.92] mb-5 tracking-tight"
                 >
                     <span className="text-white block">ATHENA</span>
                     <span

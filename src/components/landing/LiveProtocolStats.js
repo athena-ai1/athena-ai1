@@ -136,7 +136,7 @@ export default function LiveProtocolStats() {
                                 </div>
 
                                 {/* Animated Number */}
-                                <div className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-2 flex items-baseline justify-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                                <div className="text-4xl sm:text-5xl font-semibold text-white tracking-tight mb-2 flex items-baseline heading justify-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
                                     <DecimalCounter
                                         from={0}
                                         to={stat.value}

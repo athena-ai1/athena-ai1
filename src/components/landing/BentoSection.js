@@ -58,7 +58,7 @@ export default function BentoSection() {
                     viewport={{ once: true }}
                     className="mb-16 md:mb-20"
                 >
-                    <h2 className="text-3xl sm:text-4xl text-white font-bold tracking-tight mb-4">
+                    <h2 className="text-3xl heading sm:text-4xl text-white font-bold mb-4">
                         Engineered for Precision
                     </h2>
                     <p className="text-[#888] max-w-xl text-sm sm:text-base leading-relaxed">
@@ -99,7 +99,7 @@ export default function BentoSection() {
                                 </div>
                             </div>
 
-                            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">AI-Powered Trade Copilot</h3>
+                            <h3 className="text-xl heading sm:text-2xl font-semibold text-white mb-3">AI-Powered Trade Copilot</h3>
                             <p className="text-[#888] text-sm leading-relaxed max-w-sm">
                                 Llama 4 Maverick continuously analyzes market conditions to suggest optimal strategies, warn about token risks, and provide real-time qualitative insight for every pair.
                             </p>
@@ -122,7 +122,7 @@ export default function BentoSection() {
                         </div>
 
                         <div className="mt-20 relative z-10">
-                            <h3 className="text-xl font-bold text-white mb-3">MEV Guard</h3>
+                            <h3 className="text-xl heading sm:text-2xl font-semibold text-white mb-3">MEV Guard</h3>
                             <p className="text-[#888] text-sm leading-relaxed">
                                 Advanced transaction bundling and strict strict slippage tolerance to protect against front-running and sandwich attacks.
                             </p>
@@ -145,7 +145,7 @@ export default function BentoSection() {
                         </div>
 
                         <div className="mt-20 relative z-10">
-                            <h3 className="text-xl font-bold text-white mb-3">Unified Liquidity</h3>
+                            <h3 className="text-xl heading sm:text-2xl font-semibold text-white mb-3">Unified Liquidity</h3>
                             <p className="text-[#888] text-sm leading-relaxed">
                                 Access deep liquidity from PancakeSwap, SushiSwap, Biswap, and more—all securely aggregated in a single interface.
                             </p>
@@ -176,7 +176,7 @@ export default function BentoSection() {
                         </div>
 
                         <div className="mt-16 sm:mt-12 relative z-10">
-                            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">Sub-Second Route Optimization</h3>
+                            <h3 className="text-xl heading sm:text-2xl font-semibold text-white mb-3">Sub-Second Route Optimization</h3>
                             <p className="text-[#888] text-sm leading-relaxed max-w-sm">
                                 Athena mathematically computes thousands of potential direct and multi-hop routing permutations to guarantee the highest absolute output for your token swaps.
                             </p>

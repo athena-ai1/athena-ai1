@@ -23,7 +23,7 @@ export default function EcosystemMarquee() {
             {/* Very subtle gradient overlay for the text */}
             <div className="max-w-[1200px] mx-auto px-4 relative z-10 mb-8 sm:mb-12">
                 <div className="flex flex-col items-center justify-center">
-                    <p className="text-[10px] sm:text-xs font-mono tracking-[0.3em] text-[#555] uppercase font-bold text-center">
+                    <p className="text-[10px] heading sm:text-xs font-mono tracking-[0.3em] text-[#555] uppercase font-bold text-center">
                         Synthesizing Liquidity From
                     </p>
                 </div>
@@ -56,7 +56,7 @@ export default function EcosystemMarquee() {
                                     unoptimized
                                 />
                             </div>
-                            <span className="text-sm sm:text-base font-bold text-[#EAEAEA] tracking-wider">
+                            <span className="text-sm sm:text-base font-semibold text-[#EAEAEA] heading tracking-wider">
                                 {dex.name}
                             </span>
                         </div>

@@ -118,7 +118,7 @@ export default function FaqSection() {
                     transition={{ duration: 0.8 }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-[#EAEAEA]">
+                    <h2 className="text-2xl heading sm:text-3xl md:text-4xl font-semibold text-[#EAEAEA]">
                         Frequently Asked Questions
                     </h2>
                     <p className="mt-6 text-[#777] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
