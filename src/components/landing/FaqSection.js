@@ -106,7 +106,7 @@ export default function FaqSection() {
     const [openIndex, setOpenIndex] = useState(0);
 
     return (
-        <section ref={sectionRef} className="relative py-24 bg-[#050507] overflow-hidden">
+        <section ref={sectionRef} className="relative py-24 bg-transparent overflow-hidden">
 
             {/* Subtle radial background lighting */}
             <div className="absolute top-[30%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.015)_0%,transparent_60%)] pointer-events-none" />
