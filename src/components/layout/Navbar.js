@@ -6,6 +6,7 @@ import { injected } from 'wagmi/connectors';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Wallet, ChevronDown, LogOut, Zap, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Navbar() {
     const { address, isConnected } = useAccount();
@@ -31,29 +32,7 @@ export default function Navbar() {
                     }}
                 >
                     {/* Logo */}
-                    <div className="flex items-center gap-3">
-                        <div className="relative w-9 h-9 rounded-xl flex items-center justify-center"
-                            style={{
-                                background: 'linear-gradient(135deg, #5C7CFF, #00E0FF)',
-                                boxShadow: '0 0 20px rgba(92,124,255,0.3)',
-                            }}
-                        >
-                            <Zap size={18} className="text-white" strokeWidth={2.5} />
-                        </div>
-                        <span className="text-lg font-bold tracking-tight text-text-primary">
-                            Athena
-                        </span>
-                        <span className="hidden sm:inline text-xs font-mono px-2 py-0.5 rounded-md"
-                            style={{
-                                background: 'rgba(92,124,255,0.1)',
-                                color: '#5C7CFF',
-                                border: '1px solid rgba(92,124,255,0.2)',
-                            }}
-                        >
-                            PROTOCOL
-                        </span>
-                    </div>
-
+                    <Image src="/logo.png" alt="Logo" width={140} height={80} />
                     {/* Nav Links */}
                     <div className="hidden md:flex items-center gap-1">
                         <Link
