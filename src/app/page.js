@@ -18,31 +18,14 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col relative">
       <Navbar />
-
-      {/* Hero Section with 3D background */}
       <HeroSection />
-
-      {/* Features Section */}
       <FeaturesSection />
-
-      {/* Bento Grid Section */}
       <BentoSection />
-
-      {/* Ecosystem Marquee */}
       <EcosystemMarquee />
-
-      {/* Live Protocol Stats */}
       <LiveProtocolStats />
-
-      {/* AI Copilot Showcase */}
       <AiCopilotShowcase />
-
-      {/* FAQ Section */}
       <FaqSection />
-
-      {/* CTA Section */}
-      <CtaSection />
-
+      {/* <CtaSection /> */}
       <Footer />
     </div>
   );
