@@ -38,7 +38,7 @@ export default function Navbar() {
         >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4">
                 {/* Liquid Glass Pill Container */}
-                <div className="rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between relative overflow-hidden"
+                <div className="rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between relative "
                     style={{
                         background: 'rgba(10, 10, 14, 0.6)',
                         backdropFilter: 'blur(40px) saturate(180%)',
@@ -71,7 +71,7 @@ export default function Navbar() {
                                     key={link.label}
                                     href={link.href}
                                     {...extraProps}
-                                    className={`px-4 py-2 rounded-full text-[13px] font-bold uppercase tracking-widest transition-all duration-200 ${isActive
+                                    className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-widest transition-all duration-200 ${isActive
                                             ? 'bg-[#EAEAEA] text-[#0A0A0E] shadow-[inset_0_2px_3px_rgba(255,255,255,0.6),inset_0_-2px_3px_rgba(0,0,0,0.1),0_2px_8px_rgba(255,255,255,0.1)]'
                                             : 'text-[#888] hover:text-[#EAEAEA] hover:bg-white/5'
                                         }`}
@@ -110,20 +110,20 @@ export default function Navbar() {
                                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                                 exit={{ opacity: 0, y: 8, scale: 0.95 }}
                                                 transition={{ duration: 0.15 }}
-                                                className="absolute right-0 mt-3 w-52 rounded-[16px] p-2 bg-[#111116] border border-[#222] shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.05)]"
+                                                className="absolute right-0 mt-3 w-52 rounded-[16px] p-2 bg-[#111116] z-50 border border-[#222] shadow-[0_20px_40px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.05)]"
                                             >
                                                 <a
                                                     href={`https://bscscan.com/address/${address}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-[10px] text-[12px] font-bold text-[#888] hover:text-[#EAEAEA] hover:bg-white/5 transition-all uppercase tracking-widest"
+                                                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-[10px] text-[12px] font-medium text-[#888] hover:text-[#EAEAEA] hover:bg-white/5 transition-all  tracking-widest"
                                                 >
                                                     <ExternalLink size={14} />
                                                     View on BscScan
                                                 </a>
                                                 <button
                                                     onClick={() => { disconnect(); setMenuOpen(false); }}
-                                                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-[10px] text-[12px] font-bold text-red-400 hover:bg-red-400/10 transition-all uppercase tracking-widest"
+                                                    className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-[10px] text-[12px] font-medium text-red-400 hover:bg-red-400/10 transition-all  tracking-widest"
                                                 >
                                                     <LogOut size={14} />
                                                     Disconnect
@@ -189,7 +189,7 @@ export default function Navbar() {
                                             href={link.href}
                                             {...extraProps}
                                             onClick={() => setMobileOpen(false)}
-                                            className={`px-4 py-3 rounded-[12px] text-[13px] font-bold uppercase tracking-widest transition-all duration-200 ${isActive
+                                            className={`px-4 py-3 rounded-[12px] text-[13px] font-medium tracking-widest transition-all duration-200 ${isActive
                                                     ? 'bg-[#EAEAEA] text-[#0A0A0E] shadow-[inset_0_2px_3px_rgba(255,255,255,0.6),0_2px_8px_rgba(255,255,255,0.1)]'
                                                     : 'text-[#888] hover:text-[#EAEAEA] hover:bg-white/5'
                                                 }`}
