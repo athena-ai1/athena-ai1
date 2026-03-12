@@ -2,7 +2,7 @@ import './globals.css';
 import Providers from './providers';
 
 export const metadata = {
-  metadataBase: new URL('https://aiathena.wtf'),
+  metadataBase: new URL('https://www.aiathena.wtf'),
   title: 'Athena Ai — Decentralized Swap Optimization',
   description: 'Athena is a decentralized swap optimization protocol on BNB Chain. Find the best swap routes across PancakeSwap, SushiSwap, and more.',
   icons: {
@@ -12,7 +12,7 @@ export const metadata = {
   openGraph: {
     title: 'Athena Ai — Decentralized Swap Optimization',
     description: 'Intelligent swap routing across BNB Chain DEXs for optimal trade execution.',
-    url: 'https://aiathena.wtf',
+    url: 'https://www.aiathena.wtf',
     siteName: 'Athena Ai',
     images: [
       {
@@ -40,10 +40,10 @@ export default function RootLayout({ children }) {
     '@type': 'WebSite',
     name: 'Athena Ai',
     description: 'Athena is a decentralized swap optimization protocol on BNB Chain.',
-    url: 'https://aiathena.wtf',
+    url: 'https://www.aiathena.wtf',
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://aiathena.wtf/?q={search_term_string}',
+      target: 'https://www.aiathena.wtf/?q={search_term_string}',
       'query-input': 'required name=search_term_string',
     },
   };
