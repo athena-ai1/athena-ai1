@@ -18,6 +18,18 @@ export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const pathname = usePathname();
 
+    const handleConnect = () => {
+        if (typeof window !== 'undefined') {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            // If on mobile and no injected wallet found (like MetaMask app browser), deep link to MetaMask
+            if (isMobile && !window.ethereum) {
+                window.location.href = `https://metamask.app.link/dapp/${window.location.host}${pathname}`;
+                return;
+            }
+        }
+        connect({ connector: injected() });
+    };
+
     const truncatedAddress = address
         ? `${address.slice(0, 6)}...${address.slice(-4)}`
         : '';
@@ -72,8 +84,8 @@ export default function Navbar() {
                                     href={link.href}
                                     {...extraProps}
                                     className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-widest transition-all duration-200 ${isActive
-                                            ? 'bg-[#EAEAEA] text-[#0A0A0E] shadow-[inset_0_2px_3px_rgba(255,255,255,0.6),inset_0_-2px_3px_rgba(0,0,0,0.1),0_2px_8px_rgba(255,255,255,0.1)]'
-                                            : 'text-[#888] hover:text-[#EAEAEA] hover:bg-white/5'
+                                        ? 'bg-[#EAEAEA] text-[#0A0A0E] shadow-[inset_0_2px_3px_rgba(255,255,255,0.6),inset_0_-2px_3px_rgba(0,0,0,0.1),0_2px_8px_rgba(255,255,255,0.1)]'
+                                        : 'text-[#888] hover:text-[#EAEAEA] hover:bg-white/5'
                                         }`}
                                 >
                                     {link.label}
@@ -134,8 +146,8 @@ export default function Navbar() {
                                 </div>
                             ) : (
                                 <button
-                                    onClick={() => connect({ connector: injected() })}
-                                    className="flex items-center gap-2 px-5 py-2 rounded-full text-[12px] font-bold uppercase tracking-widest transition-all duration-200 text-[#0A0A0E] active:translate-y-[1px]"
+                                    onClick={handleConnect}
+                                    className="flex items-center gap-2 px-5 py-2 rounded-full text-[12px] font-bold uppercase tracking-widest transition-all duration-200 text-[#0A0A0E] active:translate-y-px"
                                     style={{
                                         background: '#EAEAEA',
                                         boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.6), inset 0 -3px 4px rgba(0,0,0,0.1), 0 4px 12px rgba(255,255,255,0.1)',
@@ -190,8 +202,8 @@ export default function Navbar() {
                                             {...extraProps}
                                             onClick={() => setMobileOpen(false)}
                                             className={`px-4 py-3 rounded-[12px] text-[13px] font-medium tracking-widest transition-all duration-200 ${isActive
-                                                    ? 'bg-[#EAEAEA] text-[#0A0A0E] shadow-[inset_0_2px_3px_rgba(255,255,255,0.6),0_2px_8px_rgba(255,255,255,0.1)]'
-                                                    : 'text-[#888] hover:text-[#EAEAEA] hover:bg-white/5'
+                                                ? 'bg-[#EAEAEA] text-[#0A0A0E] shadow-[inset_0_2px_3px_rgba(255,255,255,0.6),0_2px_8px_rgba(255,255,255,0.1)]'
+                                                : 'text-[#888] hover:text-[#EAEAEA] hover:bg-white/5'
                                                 }`}
                                         >
                                             {link.label}
