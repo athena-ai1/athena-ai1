@@ -114,12 +114,12 @@ function RoadmapNode({ phase, index }) {
         <div ref={ref} className={`relative flex flex-col md:flex-row items-center w-full mb-12 sm:mb-24 ${isEven ? 'md:flex-row-reverse' : ''}`}>
             
             {/* Center Timeline Node (Hardware Style) */}
-            <div className="absolute left-[28px] md:left-1/2 md:-translate-x-1/2 flex flex-col items-center justify-center z-20 top-0">
+            <div className="absolute left-[28px] md:left-1/2 md:-translate-x-1/2 sm:flex hidden flex-col items-center justify-center z-20 top-0">
                 <motion.div 
                     initial={{ scale: 0, opacity: 0 }}
                     animate={isInView ? { scale: 1, opacity: 1 } : {}}
                     transition={{ duration: 0.5, delay: 0.2, type: "spring" }}
-                    className="w-[42px] h-[42px] rounded-full bg-[#0A0A0E] border-2 border-[#1A1A22] flex items-center justify-center shadow-[inset_0_2px_5px_rgba(255,255,255,0.05),0_4px_15px_rgba(0,0,0,0.8)] relative group cursor-default"
+                    className="w-[42px] h-[42px] rounded-full bg-[#0A0A0E] border-2 border-[#1A1A22] hidden md:flex items-center justify-center shadow-[inset_0_2px_5px_rgba(255,255,255,0.05),0_4px_15px_rgba(0,0,0,0.8)] relative group cursor-default"
                 >
                     {/* Pulsing Core */}
                     <div className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ backgroundColor: phase.statusColor }} />
@@ -131,20 +131,20 @@ function RoadmapNode({ phase, index }) {
                         <circle cx="27" cy="27" r="26" stroke={phase.statusColor} strokeWidth="1.5" fill="none" strokeDasharray="163" strokeDashoffset={163 - (163 * phase.progress) / 100} className="transition-all duration-1000 ease-out" />
                     </svg>
                 </motion.div>
-                {/* Horizontal Connector Line for Desktop */}
+                {/* Horizontal Connector Line for Desktop
                 <motion.div 
                     initial={{ scaleX: 0 }}
                     animate={isInView ? { scaleX: 1 } : {}}
                     transition={{ duration: 0.6, delay: 0.4 }}
-                    className={`hidden md:block absolute top-[21px] w-12 h-[2px] bg-gradient-to-r ${isEven ? 'right-full origin-right' : 'left-full origin-left'}`}
+                    className={`hidden md:block absolute top-[21px] w-12 h-[2px] bg-gradient-to-r ${isEven ? 'right-full origin-left' : 'left-full origin-right'}`}
                     style={{
                         backgroundImage: `linear-gradient(to ${isEven ? 'left' : 'right'}, ${phase.statusColor}80, transparent)`
                     }}
-                />
+                /> */}
             </div>
 
             {/* Content Module */}
-            <div className={`w-full md:w-1/2 pl-20 pr-4 md:px-12 relative z-10 ${isEven ? 'md:text-right' : 'text-left'}`}>
+            <div className={`w-full md:w-1/2 px-0 sm:pl-20 sm:pr-4 md:px-12 relative z-10 ${isEven ? 'text-left' : 'text-left'}`}>
                 <motion.div
                     initial={{ opacity: 0, x: isEven ? 50 : -50 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -165,24 +165,13 @@ function RoadmapNode({ phase, index }) {
                             <div className="absolute top-4 left-4 w-1.5 h-1.5 rounded-full bg-[#050507] shadow-[inset_0_1px_1px_rgba(0,0,0,1),0_1px_0_rgba(255,255,255,0.1)]" />
                             <div className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-[#050507] shadow-[inset_0_1px_1px_rgba(0,0,0,1),0_1px_0_rgba(255,255,255,0.1)]" />
                             
-                            {/* Circuit Board Lines */}
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-[url('/noise.png')] opacity-[0.04] pointer-events-none mix-blend-overlay" />
-                            <div className="absolute -top-10 -right-10 w-40 h-40 border border-white/5 rounded-full pointer-events-none" />
-                            <div className="absolute -top-20 -right-20 w-60 h-60 border border-white/5 rounded-full pointer-events-none" />
-
                             {/* Header Section */}
-                            <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8 ${isEven ? 'md:justify-end md:flex-row-reverse' : 'justify-start'}`}>
+                            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8">
                                 <div className="p-3 rounded-[14px] bg-[#050507] border border-[#1A1A22] shadow-[inset_0_2px_5px_rgba(0,0,0,0.5)] flex items-center justify-center shrink-0">
                                     <Icon className="w-6 h-6" style={{ color: phase.statusColor }} />
                                 </div>
-                                <div className={`flex flex-col ${isEven ? 'md:items-end' : 'items-start'}`}>
-                                    <div className="flex items-center gap-2 mb-1">
-                                        <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: phase.statusColor, boxShadow: `0 0 8px ${phase.statusColor}` }} />
-                                        <span className="text-[10px] font-mono tracking-[0.2em] font-bold uppercase" style={{ color: phase.statusColor }}>
-                                            {phase.statusText}
-                                        </span>
-                                    </div>
-                                    <span className="text-sm font-bold text-[#555] tracking-widest uppercase font-mono bg-clip-text">
+                                <div className={`flex flex-col`}>
+                                    <span className="text-sm font-semibold text-[#555] font-mono bg-clip-text">
                                         {phase.phase} — {phase.status}
                                     </span>
                                 </div>
@@ -195,11 +184,11 @@ function RoadmapNode({ phase, index }) {
                             {/* Divider */}
                             <div className="w-full h-[1px] bg-gradient-to-r from-[#1A1A22] via-[#2A2A35] to-[#1A1A22] mb-6 opacity-50" />
 
-                            <ul className={`space-y-4 ${isEven ? 'md:items-end' : 'items-start'} flex flex-col`}>
+                            <ul className={`space-y-4 flex flex-col`}>
                                 {phase.items.map((item, i) => (
-                                    <li key={i} className={`flex items-start gap-3 text-sm text-[#888] font-medium leading-relaxed group/item max-w-lg ${isEven ? 'md:flex-row-reverse' : ''}`}>
-                                        <div className={`mt-1.5 w-[5px] h-[5px] rounded-full shrink-0 transition-all duration-300 group-hover/item:scale-150 group-hover/item:shadow-[0_0_8px_rgba(255,255,255,0.5)]`} style={{ backgroundColor: phase.statusColor }} />
-                                        <span className={`transition-colors duration-300 group-hover/item:text-[#EAEAEA] ${isEven ? 'md:text-right' : 'text-left'}`}>{item}</span>
+                                    <li key={i} className={`flex items-start gap-3 text-sm text-[#888] font-medium leading-relaxed group/item max-w-lg text-left`}>
+                                        <div className={`mt-1.5 w-[5px] h-[5px] rounded-full  text-left transition-all duration-300 group-hover/item:scale-150 group-hover/item:shadow-[0_0_8px_rgba(255,255,255,0.5)]`} style={{ backgroundColor: phase.statusColor }} />
+                                        <span className={`transition-colors duration-300 group-hover/item:text-[#EAEAEA] text-left`}>{item}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -250,7 +239,6 @@ export default function RoadmapPage() {
             <main className="flex-grow pt-32 pb-24 relative z-10">
                 {/* Advanced Tech Background */}
                 <div className="fixed inset-0 pointer-events-none opacity-40">
-                    <div className="absolute top-[0%] left-[50%] -translate-x-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(92,124,255,0.06)_0%,transparent_60%)] blur-[80px]" />
                     <div className="absolute bottom-[0%] right-[0%] w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(0,224,255,0.04)_0%,transparent_60%)] blur-[80px]" />
                 </div>
                 
@@ -261,37 +249,23 @@ export default function RoadmapPage() {
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6 relative z-10" ref={containerRef}>
                     
                     {/* Hero Header */}
-                    <div className="text-center mb-32 relative">
-                        {/* HUD Elements */}
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[200px] h-[1px] bg-gradient-to-r from-transparent via-[#5C7CFF] to-transparent opacity-30" />
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60px] h-[3px] bg-[#5C7CFF] blur-[2px] opacity-50" />
-                        
-                        <motion.div
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, ease: "easeOut" }}
-                            className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#0A0A0E] border border-[#1A1A22] shadow-[inset_0_2px_10px_rgba(255,255,255,0.03),0_4px_20px_rgba(0,0,0,0.5)] mb-8"
-                        >
-                            <Cpu size={14} className="text-[#5C7CFF]" />
-                            <span className="text-[10px] font-mono tracking-[0.2em] font-bold uppercase text-[#AAA]">System Architecture Blueprint</span>
-                        </motion.div>
-                        
+                    <div className="text-center mb-32 relative">                
                         <motion.h1 
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.1 }}
-                            className="text-5xl md:text-6xl lg:text-7xl font-bold heading tracking-tight text-white mb-6 drop-shadow-[0_0_40px_rgba(255,255,255,0.1)]"
+                            className="text-4xl md:text-5xl lg:text-6xl font-bold heading tracking-tight text-white mb-6 drop-shadow-[0_0_40px_rgba(255,255,255,0.1)]"
                         >
-                            Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5C7CFF] via-[#00E0FF] to-[#5C7CFF] animate-gradient bg-[length:200%_auto]">Roadmap</span>
+                            Development <span className="text-[#5C7CFF]">Roadmap</span>
                         </motion.h1>
                         
                         <motion.p 
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className="text-[#777] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed font-mono uppercase tracking-wide"
+                            className="text-[#777] max-w-2xl mx-auto text-sm sm:text-base text-balance"
                         >
-                            &gt; Initializing strategic blueprint for scalable AI-powered execution intelligence. Sequence initiated.
+                            Initializing strategic blueprint for scalable AI powered execution intelligence. Sequence initiated.
                         </motion.p>
                     </div>
 
@@ -299,10 +273,10 @@ export default function RoadmapPage() {
                     <div className="relative w-full max-w-5xl mx-auto">
                         
                         {/* Main Vertical Track Background */}
-                        <div className="absolute left-[48px] md:left-1/2 top-4 bottom-0 w-[4px] bg-[#0A0A0E] border-x border-[#111116] md:-translate-x-1/2 z-0" />
+                        <div className="hidden sm:block absolute left-[48px] md:left-1/2 top-4 bottom-0 w-[4px] bg-[#0A0A0E] border-x border-[#111116] md:-translate-x-1/2 z-0" />
                         
                         {/* Main Vertical Glowing Track (Animated) */}
-                        <div className="absolute left-[49px] md:left-1/2 top-4 bottom-0 w-[2px] md:-translate-x-1/2 z-0 origin-top overflow-hidden">
+                        <div className="hidden sm:block absolute left-[49px] md:left-1/2 top-4 bottom-0 w-[2px] md:-translate-x-1/2 z-0 origin-top overflow-hidden">
                             <motion.div 
                                 className="w-full h-full bg-gradient-to-b from-[#10B981] via-[#3B82F6] to-transparent opacity-80"
                                 style={{ scaleY }}
@@ -338,7 +312,7 @@ export default function RoadmapPage() {
                                     <Globe className="w-10 h-10 text-[#EAEAEA] drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
                                 </div>
                                 
-                                <h3 className="text-3xl md:text-4xl font-bold heading text-white mb-6 tracking-tight z-10">
+                                <h3 className="text-3xl md:text-4xl font-semibold heading text-white mb-6 tracking-tight z-10">
                                     The Core Directive
                                 </h3>
                                 
