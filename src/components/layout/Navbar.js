@@ -38,6 +38,7 @@ export default function Navbar() {
         { label: 'Home', href: '/' },
         { label: 'Swap', href: '/swap' },
         { label: 'Routes', href: '/routes' },
+        { label: 'Roadmap', href: '/roadmap' },
         { label: 'BscScan', href: 'https://bscscan.com', external: true },
     ];
 

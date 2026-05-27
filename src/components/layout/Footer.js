@@ -21,6 +21,11 @@ export default function Footer() {
                         >
                             Swap
                         </Link>
+                        <Link href="/roadmap"
+                            className="px-4 py-2 rounded-[8px] bg-[#0A0A0E] border border-[#1A1A22] text-[12px] font-medium text-[#888] tracking-widest hover:text-[#EAEAEA] hover:bg-[#111116] hover:border-[#333] transition-all duration-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02),0_2px_5px_rgba(0,0,0,0.3)] active:translate-y-[1px]"
+                        >
+                            Roadmap
+                        </Link>
 
                         <a href="https://bscscan.com" target="_blank" rel="noopener noreferrer"
                             className="px-4 py-2 rounded-[8px] bg-[#0A0A0E] border border-[#1A1A22] text-[12px] font-medium text-[#888] tracking-widest hover:text-[#EAEAEA] hover:bg-[#111116] hover:border-[#333] transition-all duration-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.02),0_2px_5px_rgba(0,0,0,0.3)] active:translate-y-[1px]"
