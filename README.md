@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Athena AI
 
-## Getting Started
+An intelligent DeFi swap routing protocol that analyzes liquidity across multiple decentralized exchanges to deliver the best price, lowest slippage, and optimal trade execution on **BNB Smart Chain (BSC)** and EVM-compatible networks.
 
-First, run the development server:
+## Technology Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* **Blockchain**: BNB Smart Chain + EVM-compatible chains
+* **Smart Contracts**: Solidity ^0.8.x
+* **Frontend**: Next.js, JavaScript, Tailwind CSS v4, wagmi, viem, RainbowKit
+* **Backend**: Next.js API Routes, Custom Routing Engine
+* **State Management**: Zustand
+* **Development**: Hardhat, OpenZeppelin Libraries
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Supported Networks
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+* **BNB Smart Chain Mainnet** (Chain ID: 56)
+* **BNB Smart Chain Testnet** (Chain ID: 97)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contract Addresses
 
-## Learn More
+| Network     | Main Token Contract                        | Rewards Token Contract                     |
+| ----------- | ------------------------------------------ | ------------------------------------------ |
+| BNB Mainnet | 0x1Fc3577A555a3059A611DC088fe4aff4122E5774 | 0x488Df74c5eb555fd2Dc53E5b162146B6bf264a0B |
+| BNB Testnet | Coming Soon                                | Coming Soon                                |
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Intelligent multi-DEX swap routing across BNB Chain liquidity sources
+* Real-time price comparison and route optimization
+* Slippage minimization through smart liquidity path selection
+* Gas-efficient swap execution for improved trading performance
+* Cross-DEX liquidity aggregation and pool analysis
+* AI-powered trading insights and swap recommendations
+* Real-time token analytics and liquidity monitoring
+* Route visualization with execution transparency
+* Wallet integration using modern Web3 standards
+* Lightweight infrastructure powered by on-chain data and public RPC providers
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How Athena Works
 
-## Deploy on Vercel
+Athena continuously analyzes liquidity across supported decentralized exchanges and evaluates multiple execution paths before selecting the most efficient route for a trade. By comparing liquidity depth, expected output, price impact, and estimated slippage, the protocol ensures users receive better execution than relying on a single DEX.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The routing engine operates as a liquidity intelligence layer that transforms fragmented DeFi liquidity into a unified trading experience, helping traders maximize value while reducing market impact.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Links
+
+**Website:** https://www.aiathena.wtf/
+
+**X (Twitter):** https://x.com/AiAthenaHQ
+
+**GitHub:** https://github.com/athena-ai1/athena-ai1
+
+## License
+
+MIT License
+
+Copyright (c) Athena AI
